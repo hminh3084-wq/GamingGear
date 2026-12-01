@@ -87,8 +87,29 @@
         const res = await apiFetch(`/admin/revenue?type=${type}`);
         if (!res) return;
         const data = await res.json();
-        const labels  = data.map(d => d.label);
-        const values  = data.map(d => Number(d.revenue));
+
+        // Nếu không có dữ liệu → tạo nhãn mẫu để vẽ đường phẳng
+        let labels, values;
+        if (!data.length) {
+            const now = new Date();
+            if (type === 'month') {
+                const days = new Date(now.getFullYear(), now.getMonth()+1, 0).getDate();
+                labels = Array.from({length: days}, (_, i) => `${String(i+1).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}`);
+            } else if (type === 'year') {
+                labels = Array.from({length: 12}, (_, i) => `T${i+1}`);
+            } else if (type === 'week') {
+                labels = Array.from({length: 7}, (_, i) => {
+                    const d = new Date(now); d.setDate(d.getDate() - 6 + i);
+                    return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`;
+                });
+            } else {
+                labels = Array.from({length: 24}, (_, i) => `${String(i).padStart(2,'0')}:00`);
+            }
+            values = labels.map(() => 0);
+        } else {
+            labels = data.map(d => d.label);
+            values = data.map(d => Number(d.revenue));
+        }
 
         if (revenueChart) revenueChart.destroy();
         const ctx = document.getElementById('revenue-chart').getContext('2d');
@@ -109,9 +130,19 @@
             },
             options: {
                 responsive: true,
-                plugins: { legend: { display: false } },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => Number(ctx.raw).toLocaleString('vi-VN') + 'đ'
+                        }
+                    }
+                },
                 scales: {
-                    y: { ticks: { callback: v => (v/1e6).toFixed(1) + 'tr' } }
+                    y: {
+                        beginAtZero: true,
+                        ticks: { callback: v => v === 0 ? '0' : (v/1e6).toFixed(1) + 'tr' }
+                    }
                 }
             }
         });
@@ -123,10 +154,20 @@
         const data = await res.json();
         if (topChart) topChart.destroy();
         const ctx = document.getElementById('top-products-chart').getContext('2d');
+
+        if (!data.length) {
+            topChart = new Chart(ctx, {
+                type: 'bar',
+                data: { labels: ['Chưa có dữ liệu'], datasets: [{ data: [0], backgroundColor: '#eee' }] },
+                options: { responsive: true, plugins: { legend: { display: false } } }
+            });
+            return;
+        }
+
         topChart = new Chart(ctx, {
             type: 'bar',
             data: {
-                labels: data.map(d => d.name.length > 20 ? d.name.slice(0, 20) + '...' : d.name),
+                labels: data.map(d => d.name.length > 25 ? d.name.slice(0, 25) + '...' : d.name),
                 datasets: [{
                     label: 'Đã bán',
                     data: data.map(d => d.sold),
@@ -372,14 +413,18 @@
         if (!res) return;
         const data = await res.json();
         const tbody = document.getElementById('customer-tbody');
-        if (!data.length) { tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:20px;color:#999">Chưa có khách hàng</td></tr>'; return; }
+        if (!data.length) {
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:20px;color:#999">Chưa có khách hàng</td></tr>';
+            return;
+        }
         tbody.innerHTML = data.map(c => `
             <tr>
                 <td>${c.name || '—'}</td>
-                <td>${c.email}</td>
+                <td>${c.phone || '—'}</td>
+                <td>${c.username ? `<span style="font-size:1.2rem;color:#666">${c.username}</span>` : '<span style="color:#bbb;font-size:1.2rem">Khách vãng lai</span>'}</td>
                 <td>${c.orderCount}</td>
                 <td>${Number(c.totalSpent).toLocaleString('vi-VN')}đ</td>
-                <td>${new Date(c.createdAt).toLocaleDateString('vi-VN')}</td>
+                <td>${c.createdAt ? new Date(c.createdAt).toLocaleDateString('vi-VN') : '—'}</td>
             </tr>
         `).join('');
     }

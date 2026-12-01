@@ -223,19 +223,61 @@ router.get('/orders', async (req, res) => {
     }
 });
 
-// Cập nhật trạng thái đơn hàng
+// Cập nhật trạng thái đơn hàng + tự trừ tồn kho khi "Đã xác nhận"
 router.put('/orders/:id/status', async (req, res) => {
     const id = parseInt(req.params.id);
     const { status } = req.body;
     const validStatuses = ['Chờ xác nhận', 'Đã xác nhận', 'Đang giao', 'Hoàn thành', 'Đã hủy'];
     if (!validStatuses.includes(status))
         return res.status(400).json({ error: 'Trạng thái không hợp lệ' });
+
+    const conn = await pool.getConnection();
     try {
-        await pool.execute('UPDATE DonHang SET trangthaidonhang = ? WHERE id = ?', [status, id]);
+        await conn.beginTransaction();
+
+        // Lấy trạng thái hiện tại
+        const [[order]] = await conn.execute(
+            'SELECT trangthaidonhang AS currentStatus FROM DonHang WHERE id = ?', [id]
+        );
+        if (!order) { await conn.rollback(); conn.release(); return res.status(404).json({ error: 'Không tìm thấy đơn hàng' }); }
+
+        const oldStatus = order.currentStatus;
+
+        // Trừ tồn kho khi chuyển sang "Đã xác nhận" (chỉ 1 lần)
+        if (status === 'Đã xác nhận' && oldStatus !== 'Đã xác nhận') {
+            const [items] = await conn.execute(
+                'SELECT sanpham_id, soluongmua FROM ChiTietDonHang WHERE donhang_id = ?', [id]
+            );
+            for (const item of items) {
+                await conn.execute(
+                    'UPDATE SanPham SET soluongtonkho = GREATEST(0, soluongtonkho - ?) WHERE id = ?',
+                    [item.soluongmua, item.sanpham_id]
+                );
+            }
+        }
+
+        // Hoàn trả tồn kho khi chuyển sang "Đã hủy" từ trạng thái đã trừ
+        if (status === 'Đã hủy' && ['Đã xác nhận', 'Đang giao', 'Hoàn thành'].includes(oldStatus)) {
+            const [items] = await conn.execute(
+                'SELECT sanpham_id, soluongmua FROM ChiTietDonHang WHERE donhang_id = ?', [id]
+            );
+            for (const item of items) {
+                await conn.execute(
+                    'UPDATE SanPham SET soluongtonkho = soluongtonkho + ? WHERE id = ?',
+                    [item.soluongmua, item.sanpham_id]
+                );
+            }
+        }
+
+        await conn.execute('UPDATE DonHang SET trangthaidonhang = ? WHERE id = ?', [status, id]);
+        await conn.commit();
         res.json({ success: true });
     } catch (err) {
+        await conn.rollback();
         console.error('Lỗi PUT /admin/orders/:id/status:', err.message);
         res.status(500).json({ error: 'Lỗi server' });
+    } finally {
+        conn.release();
     }
 });
 
@@ -267,16 +309,70 @@ router.get('/orders/:id', async (req, res) => {
 // ── Danh sách khách hàng ──────────────────────────────────────────────────────
 router.get('/customers', async (req, res) => {
     try {
-        const [rows] = await pool.execute(`
-            SELECT nd.id, nd.email, nd.hoten AS name, nd.ngaytao AS createdAt,
-                   COUNT(dh.id) AS orderCount,
-                   COALESCE(SUM(dh.tongtien), 0) AS totalSpent
+        // Khách có tài khoản
+        const [withAccount] = await pool.execute(`
+            SELECT
+                nd.id,
+                nd.email       AS username,
+                nd.hoten       AS name,
+                nd.ngaytao     AS createdAt,
+                COUNT(dh.id)                    AS orderCount,
+                COALESCE(SUM(dh.tongtien), 0)   AS totalSpent,
+                MAX(dh.tennguoinhan)             AS orderName,
+                MAX(dh.sodienthoai)             AS phone
             FROM NguoiDung nd
-            LEFT JOIN DonHang dh ON dh.sodienthoai = nd.sodienthoai AND dh.trangthaidonhang != 'Đã hủy'
+            LEFT JOIN DonHang dh
+                ON dh.sodienthoai = nd.sodienthoai
+                AND dh.trangthaidonhang != 'Đã hủy'
             WHERE nd.role = 'khach'
-            GROUP BY nd.id ORDER BY nd.ngaytao DESC
+            GROUP BY nd.id
+            ORDER BY nd.ngaytao DESC
         `);
-        res.json(rows);
+
+        // Khách không có tài khoản (đặt hàng mà SĐT không khớp NguoiDung nào)
+        const [noAccount] = await pool.execute(`
+            SELECT
+                NULL           AS id,
+                NULL           AS username,
+                MAX(dh.tennguoinhan) AS name,
+                NULL           AS createdAt,
+                COUNT(dh.id)   AS orderCount,
+                COALESCE(SUM(dh.tongtien), 0) AS totalSpent,
+                dh.sodienthoai AS phone
+            FROM DonHang dh
+            WHERE dh.trangthaidonhang != 'Đã hủy'
+              AND dh.sodienthoai NOT IN (
+                  SELECT COALESCE(sodienthoai,'') FROM NguoiDung WHERE sodienthoai IS NOT NULL
+              )
+            GROUP BY dh.sodienthoai
+            ORDER BY totalSpent DESC
+        `);
+
+        // Merge: khách có tài khoản hiển thị tên từ profile hoặc đơn hàng
+        const result = [
+            ...withAccount.map(c => ({
+                id:         c.id,
+                username:   c.username,
+                name:       c.name || c.orderName || '—',
+                phone:      c.phone || '—',
+                createdAt:  c.createdAt,
+                orderCount: c.orderCount,
+                totalSpent: c.totalSpent,
+                hasAccount: true,
+            })),
+            ...noAccount.map(c => ({
+                id:         null,
+                username:   null,
+                name:       c.name || '—',
+                phone:      c.phone || '—',
+                createdAt:  null,
+                orderCount: c.orderCount,
+                totalSpent: c.totalSpent,
+                hasAccount: false,
+            })),
+        ];
+
+        res.json(result);
     } catch (err) {
         console.error('Lỗi GET /admin/customers:', err.message);
         res.status(500).json({ error: 'Lỗi server' });
