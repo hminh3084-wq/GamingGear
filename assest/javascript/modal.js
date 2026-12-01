@@ -237,7 +237,7 @@ function closeProfileModal() {
 document.getElementById('profile-modal-close').addEventListener('click', closeProfileModal);
 document.getElementById('btn-profile-cancel').addEventListener('click', closeProfileModal);
 
-document.getElementById('btn-profile-save').addEventListener('click', () => {
+document.getElementById('btn-profile-save').addEventListener('click', async () => {
     const info = {
         name:    document.getElementById('profile-name').value.trim(),
         dob:     document.getElementById('profile-dob').value,
@@ -247,7 +247,19 @@ document.getElementById('btn-profile-save').addEventListener('click', () => {
     };
     localStorage.setItem('user_profile', JSON.stringify(info));
 
-    // Cập nhật tên hiển thị nếu có
+    // Gọi API cập nhật DB nếu đang đăng nhập
+    const token = getToken();
+    if (token) {
+        try {
+            await fetch(`${API_USER}/profile`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                body: JSON.stringify(info),
+            });
+        } catch {}
+    }
+
+    // Cập nhật tên hiển thị
     if (info.name) {
         const user = getUser();
         if (user) {

@@ -309,65 +309,63 @@ router.get('/orders/:id', async (req, res) => {
 // ── Danh sách khách hàng ──────────────────────────────────────────────────────
 router.get('/customers', async (req, res) => {
     try {
-        // Khách có tài khoản
+        // Khách có tài khoản — lấy thông tin từ NguoiDung + đếm đơn theo SĐT hoặc email
         const [withAccount] = await pool.execute(`
             SELECT
                 nd.id,
                 nd.email       AS username,
                 nd.hoten       AS name,
+                nd.sodienthoai AS phone,
                 nd.ngaytao     AS createdAt,
-                COUNT(dh.id)                    AS orderCount,
-                COALESCE(SUM(dh.tongtien), 0)   AS totalSpent,
-                MAX(dh.tennguoinhan)             AS orderName,
-                MAX(dh.sodienthoai)             AS phone
+                COUNT(dh.id)                  AS orderCount,
+                COALESCE(SUM(dh.tongtien), 0) AS totalSpent
             FROM NguoiDung nd
-            LEFT JOIN DonHang dh
-                ON dh.sodienthoai = nd.sodienthoai
-                AND dh.trangthaidonhang != 'Đã hủy'
+            LEFT JOIN DonHang dh ON (
+                (nd.sodienthoai IS NOT NULL AND nd.sodienthoai != '' AND dh.sodienthoai = nd.sodienthoai)
+            ) AND dh.trangthaidonhang != 'Đã hủy'
             WHERE nd.role = 'khach'
             GROUP BY nd.id
             ORDER BY nd.ngaytao DESC
         `);
 
-        // Khách không có tài khoản (đặt hàng mà SĐT không khớp NguoiDung nào)
-        const [noAccount] = await pool.execute(`
+        // Khách vãng lai — đặt hàng mà SĐT không khớp bất kỳ NguoiDung nào
+        const [guests] = await pool.execute(`
             SELECT
-                NULL           AS id,
-                NULL           AS username,
+                dh.sodienthoai  AS phone,
                 MAX(dh.tennguoinhan) AS name,
-                NULL           AS createdAt,
-                COUNT(dh.id)   AS orderCount,
-                COALESCE(SUM(dh.tongtien), 0) AS totalSpent,
-                dh.sodienthoai AS phone
+                COUNT(dh.id)    AS orderCount,
+                COALESCE(SUM(dh.tongtien), 0) AS totalSpent
             FROM DonHang dh
             WHERE dh.trangthaidonhang != 'Đã hủy'
-              AND dh.sodienthoai NOT IN (
-                  SELECT COALESCE(sodienthoai,'') FROM NguoiDung WHERE sodienthoai IS NOT NULL
+              AND (
+                dh.sodienthoai IS NULL
+                OR dh.sodienthoai = ''
+                OR dh.sodienthoai NOT IN (
+                    SELECT sodienthoai FROM NguoiDung
+                    WHERE sodienthoai IS NOT NULL AND sodienthoai != ''
+                )
               )
             GROUP BY dh.sodienthoai
             ORDER BY totalSpent DESC
         `);
 
-        // Merge: khách có tài khoản hiển thị tên từ profile hoặc đơn hàng
         const result = [
             ...withAccount.map(c => ({
-                id:         c.id,
                 username:   c.username,
-                name:       c.name || c.orderName || '—',
+                name:       c.name || '—',
                 phone:      c.phone || '—',
                 createdAt:  c.createdAt,
-                orderCount: c.orderCount,
-                totalSpent: c.totalSpent,
+                orderCount: Number(c.orderCount),
+                totalSpent: Number(c.totalSpent),
                 hasAccount: true,
             })),
-            ...noAccount.map(c => ({
-                id:         null,
+            ...guests.map(c => ({
                 username:   null,
                 name:       c.name || '—',
                 phone:      c.phone || '—',
                 createdAt:  null,
-                orderCount: c.orderCount,
-                totalSpent: c.totalSpent,
+                orderCount: Number(c.orderCount),
+                totalSpent: Number(c.totalSpent),
                 hasAccount: false,
             })),
         ];

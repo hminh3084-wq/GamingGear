@@ -79,8 +79,11 @@
         document.getElementById('stat-low-stock').textContent = data.sapHetHang;
         document.getElementById('stat-customers').textContent = data.khachHang;
 
-        loadRevenueChart('month');
-        loadTopProducts();
+        // Đảm bảo tab stats đang visible trước khi vẽ chart
+        requestAnimationFrame(() => {
+            loadRevenueChart('month');
+            loadTopProducts();
+        });
     }
 
     async function loadRevenueChart(type) {
