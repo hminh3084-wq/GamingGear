@@ -1055,17 +1055,7 @@
     color: var(--primary-color);
 }
 
-.auth-form--register {
-    display: none;
-}
-
-.auth-form--register.active {
-    display: block;
-}
-
-.auth-form--login.active {
-    display: none;
-}
+/* auth-form show/hide controlled by JS */
 .auth-form__error {
     color: red;
     font-size: 1.2rem;
