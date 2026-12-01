@@ -16,6 +16,8 @@ app.use(express.static(path.join(__dirname, '..')));
 // ── Routes API ────────────────────────────────────────────────────────────────
 app.use('/api/products', require('./routes/products'));
 app.use('/api/orders',   require('./routes/orders'));
+app.use('/api/auth',     require('./routes/auth'));
+app.use('/api/admin',    require('./routes/admin'));
 
 // ── Fallback ──────────────────────────────────────────────────────────────────
 app.get('*', (req, res) => {
