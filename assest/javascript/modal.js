@@ -37,7 +37,8 @@ loginBtn.addEventListener('click', e => {
         showUserMenu();
         return;
     }
-    loginForm.classList.add('active');
+    // Hiện login form (login không cần class active, register cần active để hiện)
+    loginForm.classList.remove('active');
     registerForm.classList.remove('active');
     modal.classList.add('active');
 });
@@ -87,8 +88,12 @@ modalOverlay.addEventListener('click', () => closeModal());
 
 switchBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-        loginForm.classList.toggle('active');
-        registerForm.classList.toggle('active');
+        // Toggle: nếu register đang active → về login, ngược lại → sang register
+        if (registerForm.classList.contains('active')) {
+            registerForm.classList.remove('active');
+        } else {
+            registerForm.classList.add('active');
+        }
     });
 });
 
@@ -112,6 +117,7 @@ function clearError(input) {
 
 function closeModal() {
     modal.classList.remove('active');
+    registerForm.classList.remove('active'); // reset về login form
     modal.querySelectorAll('input').forEach(i => { i.value = ''; i.style.borderColor = ''; });
     modal.querySelectorAll('.auth-form__error').forEach(e => e.textContent = '');
 }
@@ -190,7 +196,6 @@ registerForm.querySelector('.btn--primary').addEventListener('click', async () =
 
         alert('Đăng ký thành công! Vui lòng đăng nhập.');
         closeModal();
-        loginForm.classList.add('active');
         registerForm.classList.remove('active');
         modal.classList.add('active');
     } catch (err) {
