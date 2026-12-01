@@ -9,9 +9,7 @@ const API_USER = window.location.hostname === 'localhost' || window.location.hos
 // ── Elements ─────────────────────────────────────────────────────────────────
 const loginBtn    = document.querySelector('.header__login');
 const authModal   = document.getElementById('auth-modal');
-const overlay     = authModal.querySelector('.modal__overlay');
-const formLogin   = document.getElementById('form-login');
-const formRegister= document.getElementById('form-register');
+const hasModal    = !!authModal; // chỉ index.html mới có modal đầy đủ
 
 // ── Helper: lấy user hiện tại ────────────────────────────────────────────────
 function getUser()  { return JSON.parse(localStorage.getItem('admin_user') || localStorage.getItem('user_info') || 'null'); }
@@ -33,15 +31,22 @@ function clearSession() {
 
 // ── Cập nhật nút header ───────────────────────────────────────────────────────
 function updateLoginBtn() {
-    const user = getUser();
+    const user    = getUser();
+    const profile = JSON.parse(localStorage.getItem('user_profile') || '{}');
+    // Ưu tiên: họ tên trong profile → name từ server → email/username
+    const displayName = profile.name || user?.name || user?.email || '';
     loginBtn.innerHTML = user
-        ? `<i class="fa-regular fa-user"></i><span>${user.name || user.email}</span>`
+        ? `<i class="fa-regular fa-user"></i><span>${displayName}</span>`
         : `<i class="fa-regular fa-user"></i><span>Đăng nhập</span>`;
 }
 updateLoginBtn();
 
 // ── Mở/đóng auth modal ───────────────────────────────────────────────────────
 function openAuthModal(showRegister = false) {
+    if (!hasModal) { window.location.href = 'index.html'; return; }
+    const overlay      = authModal.querySelector('.modal__overlay');
+    const formLogin    = document.getElementById('form-login');
+    const formRegister = document.getElementById('form-register');
     if (showRegister) {
         formLogin.style.display    = 'none';
         formRegister.style.display = '';
@@ -53,9 +58,10 @@ function openAuthModal(showRegister = false) {
 }
 
 function closeAuthModal() {
+    if (!hasModal) return;
     authModal.classList.remove('active');
-    formLogin.style.display    = '';
-    formRegister.style.display = 'none';
+    const formRegister = document.getElementById('form-register');
+    if (formRegister) formRegister.style.display = 'none';
     authModal.querySelectorAll('input').forEach(i => { i.value = ''; i.style.borderColor = ''; });
     authModal.querySelectorAll('.auth-form__error').forEach(e => e.textContent = '');
 }
@@ -64,18 +70,22 @@ loginBtn.addEventListener('click', e => {
     e.preventDefault();
     const user = getUser();
     if (user) { showUserMenu(); return; }
-    openAuthModal(false);
+    if (hasModal) openAuthModal(false);
+    else window.location.href = 'index.html';
 });
 
-overlay.addEventListener('click', closeAuthModal);
+if (hasModal) {
+    const overlay = authModal.querySelector('.modal__overlay');
+    overlay.addEventListener('click', closeAuthModal);
 
-document.querySelectorAll('.auth-form__control-back').forEach(btn => {
-    btn.addEventListener('click', closeAuthModal);
-});
+    document.querySelectorAll('.auth-form__control-back').forEach(btn => {
+        btn.addEventListener('click', closeAuthModal);
+    });
 
-// Switch login ↔ register
-document.getElementById('switch-to-register').addEventListener('click', () => openAuthModal(true));
-document.getElementById('switch-to-login').addEventListener('click', () => openAuthModal(false));
+    // Switch login ↔ register
+    document.getElementById('switch-to-register')?.addEventListener('click', () => openAuthModal(true));
+    document.getElementById('switch-to-login')?.addEventListener('click',    () => openAuthModal(false));
+}
 
 // ── Error helper ─────────────────────────────────────────────────────────────
 function showErr(input, msg) {
@@ -96,7 +106,8 @@ function clearErr(input) {
 }
 
 // ── Đăng nhập ────────────────────────────────────────────────────────────────
-document.getElementById('btn-login').addEventListener('click', async () => {
+if (hasModal) {
+document.getElementById('btn-login')?.addEventListener('click', async () => {
     const emailEl = document.getElementById('login-email');
     const passEl  = document.getElementById('login-pass');
     clearErr(emailEl); clearErr(passEl);
@@ -124,16 +135,16 @@ document.getElementById('btn-login').addEventListener('click', async () => {
 });
 
 // ── Đăng ký ──────────────────────────────────────────────────────────────────
-document.getElementById('btn-register').addEventListener('click', async () => {
+document.getElementById('btn-register')?.addEventListener('click', async () => {
     const usernameEl = document.getElementById('reg-username');
     const passEl     = document.getElementById('reg-pass');
     const repassEl   = document.getElementById('reg-repass');
     clearErr(usernameEl); clearErr(passEl); clearErr(repassEl);
 
     let valid = true;
-    if (!usernameEl.value.trim())    { showErr(usernameEl, 'Vui lòng nhập tên đăng nhập'); valid = false; }
-    if (passEl.value.length < 6)     { showErr(passEl, 'Mật khẩu tối thiểu 6 ký tự');     valid = false; }
-    if (repassEl.value !== passEl.value) { showErr(repassEl, 'Mật khẩu không khớp');       valid = false; }
+    if (!usernameEl.value.trim())        { showErr(usernameEl, 'Vui lòng nhập tên đăng nhập'); valid = false; }
+    if (passEl.value.length < 6)         { showErr(passEl, 'Mật khẩu tối thiểu 6 ký tự');     valid = false; }
+    if (repassEl.value !== passEl.value) { showErr(repassEl, 'Mật khẩu không khớp');           valid = false; }
     if (!valid) return;
 
     try {
@@ -155,6 +166,7 @@ document.getElementById('btn-register').addEventListener('click', async () => {
         showErr(usernameEl, 'Lỗi kết nối server');
     }
 });
+} // end hasModal
 
 // ── User menu (đã đăng nhập) ──────────────────────────────────────────────────
 function showUserMenu() {

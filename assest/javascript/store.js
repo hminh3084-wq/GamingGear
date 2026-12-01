@@ -19,6 +19,7 @@
 
     const params           = new URLSearchParams(window.location.search);
     const selectedCategory = params.get('category') || '';
+    const selectedSearch   = params.get('search')   || '';
 
     const CATEGORY_LABELS = {
         laptop: 'Laptop', pc: 'PC Gaming', keyboard: 'Bàn phím',
@@ -32,6 +33,10 @@
 
     let baseProducts = [];
     let state = { brands: [], priceRange: 'all', priceMin: null, priceMax: null, sort: 'default', page: 1 };
+
+    // Nếu có search từ URL, điền vào ô tìm kiếm store (nếu có)
+    const storeSearchInput = document.querySelector('.store-search-input');
+    if (selectedSearch && storeSearchInput) storeSearchInput.value = selectedSearch;
 
     function parsePrice(str) { return parseInt((str || '0').replace(/\D/g, ''), 10) || 0; }
 
@@ -177,6 +182,15 @@
                 : `${apiBase}/api/products`;
             const res  = await fetch(url);
             baseProducts = await res.json();
+
+            // Lọc theo search nếu có
+            if (selectedSearch) {
+                const kw = selectedSearch.toLowerCase();
+                baseProducts = baseProducts.filter(p =>
+                    p.name.toLowerCase().includes(kw) ||
+                    (p.brand || '').toLowerCase().includes(kw)
+                );
+            }
             window.products = baseProducts; // cho category.js dùng count
 
             renderBrandList();
