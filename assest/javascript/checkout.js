@@ -15,6 +15,14 @@
 
     if (!orderListEl || !submitBtn) return;
 
+    // ── Tự điền thông tin từ profile nếu đã đăng nhập ────────────────────────
+    const profile = JSON.parse(localStorage.getItem('user_profile') || '{}');
+    const user    = JSON.parse(localStorage.getItem('admin_user') || localStorage.getItem('user_info') || 'null');
+    if (nameInput    && !nameInput.value    && (profile.name    || user?.name))    nameInput.value    = profile.name    || user?.name    || '';
+    if (phoneInput   && !phoneInput.value   && profile.phone)                      phoneInput.value   = profile.phone;
+    if (addressInput && !addressInput.value && profile.address)                    addressInput.value = profile.address;
+    // ─────────────────────────────────────────────────────────────────────────
+
     function parsePrice(str) { return parseInt((str || '0').replace(/\D/g, ''), 10) || 0; }
     function formatMoney(num) { return num.toLocaleString('vi-VN') + 'đ'; }
 
