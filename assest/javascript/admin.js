@@ -4,7 +4,7 @@
 (() => {
     const API = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
         ? 'http://localhost:3000/api'
-        : 'https://gaminggear-production.up.railway.app/api';
+        : 'https://dominhhuy-dh52300654.up.railway.app/api';
 
     // ── Auth ────────────────────────────────────────────────────────────────
     const token = localStorage.getItem('admin_token');

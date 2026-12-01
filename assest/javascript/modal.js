@@ -1,6 +1,6 @@
 const API_AUTH = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
     ? 'http://localhost:3000/api/auth'
-    : 'https://gaminggear-production.up.railway.app/api/auth';
+    : 'https://dominhhuy-dh52300654.up.railway.app/api/auth';
 
 const loginBtn      = document.querySelector('.header__login');
 const modal         = document.querySelector('.modal');
