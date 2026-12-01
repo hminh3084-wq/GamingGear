@@ -169,9 +169,12 @@
     // ── Khởi tạo: lấy sản phẩm từ API ───────────────────────────────────────
     async function init() {
         try {
+            const apiBase = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+                ? 'http://localhost:3000'
+                : 'https://gaminggear-production.up.railway.app';
             const url = selectedCategory
-                ? `/api/products?category=${encodeURIComponent(selectedCategory)}`
-                : '/api/products';
+                ? `${apiBase}/api/products?category=${encodeURIComponent(selectedCategory)}`
+                : `${apiBase}/api/products`;
             const res  = await fetch(url);
             baseProducts = await res.json();
             window.products = baseProducts; // cho category.js dùng count

@@ -23,7 +23,10 @@
     async function init() {
         try {
             // Lấy tất cả sản phẩm từ API
-            const res      = await fetch('/api/products');
+            const apiBase = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+                ? 'http://localhost:3000'
+                : 'https://gaminggear-production.up.railway.app';
+            const res      = await fetch(`${apiBase}/api/products`);
             const products = await res.json();
 
             // Lưu vào window để product.js dùng (gắn event click/addToCart)

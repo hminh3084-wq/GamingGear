@@ -16,7 +16,10 @@ qtyBtns[1]?.addEventListener('click', () => { qtyInput.value++; });
 
 async function loadProduct() {
     try {
-        const res = await fetch(`/api/products/${productId}`);
+        const apiBase = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+            ? 'http://localhost:3000'
+            : 'https://gaminggear-production.up.railway.app';
+        const res = await fetch(`${apiBase}/api/products/${productId}`);
         if (!res.ok) { window.location.href = 'index.html'; return; }
         const product = await res.json();
 

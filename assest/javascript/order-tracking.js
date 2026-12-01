@@ -90,7 +90,10 @@
         if (searchErrEl) searchErrEl.textContent = '';
 
         try {
-            const res  = await fetch(`/api/orders/${encodeURIComponent(code)}?phone=${encodeURIComponent(phone)}`);
+        const apiBase = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+                ? 'http://localhost:3000'
+                : 'https://gaminggear-production.up.railway.app';
+            const res  = await fetch(`${apiBase}/api/orders/${encodeURIComponent(code)}?phone=${encodeURIComponent(phone)}`);
             const data = await res.json();
 
             if (!res.ok) {

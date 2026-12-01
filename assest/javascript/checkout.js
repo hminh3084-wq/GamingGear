@@ -73,7 +73,10 @@
         const paymentRadio = document.querySelector('input[name="payment"]:checked');
 
         try {
-            const res  = await fetch('/api/orders', {
+            const apiBase = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+                ? 'http://localhost:3000'
+                : 'https://gaminggear-production.up.railway.app';
+            const res  = await fetch(`${apiBase}/api/orders`, {
                 method:  'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
