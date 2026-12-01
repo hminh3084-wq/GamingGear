@@ -43,10 +43,10 @@ router.post('/login', async (req, res) => {
 
     try {
         const [rows] = await pool.execute(
-            'SELECT * FROM NguoiDung WHERE email = ?', [email]
+            'SELECT * FROM NguoiDung WHERE email = ? OR email = ?', [email, email]
         );
         if (!rows.length)
-            return res.status(401).json({ error: 'Email hoặc mật khẩu không đúng' });
+            return res.status(401).json({ error: 'Tên đăng nhập hoặc mật khẩu không đúng' });
 
         const user = rows[0];
         const match = await bcrypt.compare(password, user.matkhau);

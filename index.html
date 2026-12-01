@@ -543,107 +543,109 @@
             </div>
         </footer>
 
-        <!-- Modal Layout -->
-       <div class="modal">
+        <!-- Modal Auth -->
+        <div class="modal" id="auth-modal">
             <div class="modal__overlay"></div>
-                <div class="modal__body"> 
-                    <!-- Register form -->
-                    <div class="auth-form auth-form--register">
-                        <div class="auth-form__container">
-                            <div class="auth-form__header">
-                                <h3 class="auth-form__heading">Đăng ký</h3>
-                                <span class="auth-form__switch-btn">Đăng nhập</span>
+            <div class="modal__body">
+                <!-- Login form -->
+                <div class="auth-form auth-form--login" id="form-login">
+                    <div class="auth-form__container">
+                        <div class="auth-form__header">
+                            <h3 class="auth-form__heading">Đăng nhập</h3>
+                            <span class="auth-form__switch-btn" id="switch-to-register">Đăng ký</span>
+                        </div>
+                        <div class="auth-form__form">
+                            <div class="auth-form__group">
+                                <input type="text" id="login-email" class="auth-form__input" placeholder="Tên đăng nhập hoặc email">
                             </div>
-                            
-                            <div class="auth-form__form">
-                                <div class="auth-form__group">
-                                    <input type="text" class="auth-form__input" placeholder="Nhập email">
-                                </div>
-                                <div class="auth-form__group">
-                                    <input type="password" class="auth-form__input" placeholder="Nhập mật khẩu">
-                                </div>
-                                <div class="auth-form__group">
-                                    <input type="password" class="auth-form__input" placeholder="Nhập lại mật khẩu">
-                                </div>
-                            </div>
-                            
-                            <div class="auth-form__aside">
-                                <p class="auth-form__policy-text">Bằng việc đăng ký, bạn đã đồng ý với Lùa Gà về
-                                    <a href="" class="auth-form__text-link">Điều khoản dịch vụ</a> &
-                                    <a href="" class="auth-form__text-link">Chính sách bảo mật</a>
-                                </p>
-                            </div>
-                            
-                            <div class="auth-form__control">
-                                <button class="btn auth-form__control-back btn--back">TRỞ LẠI</button>
-                                <button class="btn btn--primary">ĐĂNG KÝ</button>
+                            <div class="auth-form__group">
+                                <input type="password" id="login-pass" class="auth-form__input" placeholder="Nhập mật khẩu">
                             </div>
                         </div>
-
-                        <div class="auth-form__socials">
-                            <a href="" class="auth-form__socials--fb btn btn--size-s btn--with-icon">
-                                <i class="auth-form__socials-icon fa-brands fa-square-facebook"></i>
-                                <span class="auth-form__socials-label">
-                                    Kết nối với Facebook
-                                </span>
-                            </a>
-                            <a href="" class="auth-form__socials--gg btn btn--size-s btn--with-icon">               
-                                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" class="auth-form__socials-img">
-                                <span class="auth-form__socials-label">
-                                    Kết nối với Google
-                                </span>
-                            </a>
+                        <div class="auth-form__aside">
+                            <a href="" class="auth-form__help-link auth-form__help-forcus">Quên mật khẩu</a>
+                            <span class="auth-form__help-sperate"></span>
+                            <a href="" class="auth-form__help-link">Cần trợ giúp?</a>
                         </div>
-                    </div> 
-
-                    <!-- Login form -->
-                    <div class="auth-form auth-form--login">
-                        <div class="auth-form__container">
-                            <div class="auth-form__header">
-                                <h3 class="auth-form__heading">Đăng nhập</h3>
-                                <span class="auth-form__switch-btn">Đăng ký</span>
-                            </div>
-                    
-                            <div class="auth-form__form">
-                                <div class="auth-form__group">
-                                    <input type="text" class="auth-form__input" placeholder="Nhập email">
-                                </div>
-                                <div class="auth-form__group">
-                                    <input type="password" class="auth-form__input" placeholder="Nhập mật khẩu">
-                                </div>
-                            </div>
-                    
-                            <div class="auth-form__aside">
-                                <a href="" class="auth-form__help-link auth-form__help-forcus">Quên mật khẩu</a>
-                                <span class="auth-form__help-sperate"></span>
-                                <a href="" class="auth-form__help-link">Cần trợ giúp?</a>
-                            </div>
-                    
-                            <div class="auth-form__control">
-                                <button class="btn auth-form__control-back btn--back">TRỞ LẠI</button>
-                                <button class="btn btn--primary">ĐĂNG NHẬP</button>
-                            </div>
-                        </div>
-                    
-                        <div class="auth-form__socials">
-                            <a href="" class="auth-form__socials--fb btn btn--size-s btn--with-icon">
-                                <i class="auth-form__socials-icon fa-brands fa-square-facebook"></i>
-                                <span class="auth-form__socials-label">
-                                    Kết nối với Facebook
-                                </span>
-                            </a>
-                            <a href="" class="auth-form__socials--gg btn btn--size-s btn--with-icon">
-                                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google"
-                                    class="auth-form__socials-img">
-                                <span class="auth-form__socials-label">
-                                    Kết nối với Google
-                                </span>
-                            </a>
+                        <div class="auth-form__control">
+                            <button class="btn auth-form__control-back btn--back">TRỞ LẠI</button>
+                            <button class="btn btn--primary" id="btn-login">ĐĂNG NHẬP</button>
                         </div>
                     </div>
-                </div>               
+                    <div class="auth-form__socials">
+                        <a href="" class="auth-form__socials--fb btn btn--size-s btn--with-icon">
+                            <i class="auth-form__socials-icon fa-brands fa-square-facebook"></i>
+                            <span class="auth-form__socials-label">Kết nối với Facebook</span>
+                        </a>
+                        <a href="" class="auth-form__socials--gg btn btn--size-s btn--with-icon">
+                            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" class="auth-form__socials-img">
+                            <span class="auth-form__socials-label">Kết nối với Google</span>
+                        </a>
+                    </div>
+                </div>
+                <!-- Register form -->
+                <div class="auth-form auth-form--register" id="form-register" style="display:none">
+                    <div class="auth-form__container">
+                        <div class="auth-form__header">
+                            <h3 class="auth-form__heading">Đăng ký</h3>
+                            <span class="auth-form__switch-btn" id="switch-to-login">Đăng nhập</span>
+                        </div>
+                        <div class="auth-form__form">
+                            <div class="auth-form__group">
+                                <input type="text" id="reg-username" class="auth-form__input" placeholder="Tên đăng nhập">
+                            </div>
+                            <div class="auth-form__group">
+                                <input type="password" id="reg-pass" class="auth-form__input" placeholder="Nhập mật khẩu">
+                            </div>
+                            <div class="auth-form__group">
+                                <input type="password" id="reg-repass" class="auth-form__input" placeholder="Nhập lại mật khẩu">
+                            </div>
+                        </div>
+                        <div class="auth-form__aside">
+                            <p class="auth-form__policy-text">Bằng việc đăng ký, bạn đã đồng ý với LuisGaf về
+                                <a href="" class="auth-form__text-link">Điều khoản dịch vụ</a> &amp;
+                                <a href="" class="auth-form__text-link">Chính sách bảo mật</a>
+                            </p>
+                        </div>
+                        <div class="auth-form__control">
+                            <button class="btn auth-form__control-back btn--back">TRỞ LẠI</button>
+                            <button class="btn btn--primary" id="btn-register">ĐĂNG KÝ</button>
+                        </div>
+                    </div>
+                    <div class="auth-form__socials">
+                        <a href="" class="auth-form__socials--fb btn btn--size-s btn--with-icon">
+                            <i class="auth-form__socials-icon fa-brands fa-square-facebook"></i>
+                            <span class="auth-form__socials-label">Kết nối với Facebook</span>
+                        </a>
+                        <a href="" class="auth-form__socials--gg btn btn--size-s btn--with-icon">
+                            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" class="auth-form__socials-img">
+                            <span class="auth-form__socials-label">Kết nối với Google</span>
+                        </a>
+                    </div>
+                </div>
             </div>
-        </div> 
+        </div>
+
+        <!-- Modal Thông tin cá nhân -->
+        <div id="profile-modal" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.5); align-items:center; justify-content:center;">
+            <div style="background:#fff; border-radius:12px; width:460px; max-width:95vw; padding:28px; max-height:90vh; overflow-y:auto; position:relative; top:50%; left:50%; transform:translate(-50%,-50%);">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                    <h3 style="font-size:1.8rem; font-weight:700;">Thông tin cá nhân</h3>
+                    <button id="profile-modal-close" style="background:none;border:none;font-size:2.4rem;cursor:pointer;color:#666;">&times;</button>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                    <input type="text"  id="profile-name"    placeholder="Họ và tên"       style="padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:1.4rem;outline:none;width:100%">
+                    <input type="date"  id="profile-dob"                                    style="padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:1.4rem;outline:none;width:100%">
+                    <input type="text"  id="profile-phone"   placeholder="Số điện thoại"   style="padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:1.4rem;outline:none;width:100%">
+                    <input type="text"  id="profile-address" placeholder="Địa chỉ"         style="padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:1.4rem;outline:none;width:100%">
+                    <input type="email" id="profile-email"   placeholder="Email"           style="padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:1.4rem;outline:none;width:100%">
+                </div>
+                <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+                    <button id="btn-profile-cancel" style="padding:9px 20px;border:1px solid #ddd;background:#fff;border-radius:8px;cursor:pointer;font-size:1.4rem;">Hủy</button>
+                    <button id="btn-profile-save"   style="padding:9px 20px;background:#e44d26;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:1.4rem;font-weight:600;">Lưu</button>
+                </div>
+            </div>
+        </div>
     </div>
     <div class="category-overlay"></div>
     <script src="./assest/javascript/cart.js"></script>
