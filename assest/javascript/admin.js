@@ -80,10 +80,10 @@
         document.getElementById('stat-customers').textContent = data.khachHang;
 
         // Đảm bảo tab stats đang visible trước khi vẽ chart
-        requestAnimationFrame(() => {
+        setTimeout(() => {
             loadRevenueChart('month');
             loadTopProducts();
-        });
+        }, 100);
     }
 
     async function loadRevenueChart(type) {
@@ -133,6 +133,7 @@
             },
             options: {
                 responsive: true,
+                maintainAspectRatio: false,
                 plugins: {
                     legend: { display: false },
                     tooltip: {
@@ -181,6 +182,7 @@
             options: {
                 indexAxis: 'y',
                 responsive: true,
+                maintainAspectRatio: false,
                 plugins: { legend: { display: false } },
                 scales: { x: { beginAtZero: true } }
             }

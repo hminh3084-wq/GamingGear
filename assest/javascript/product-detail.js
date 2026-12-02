@@ -1,6 +1,10 @@
 /**
  * product-detail.js — Lấy chi tiết sản phẩm từ API
  */
+const apiBase = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+    ? 'http://localhost:3000'
+    : 'https://dominhhuy-dh52300654.up.railway.app';
+
 const urlParams = new URLSearchParams(window.location.search);
 const productId = parseInt(urlParams.get('id'));
 
@@ -16,9 +20,6 @@ qtyBtns[1]?.addEventListener('click', () => { qtyInput.value++; });
 
 async function loadProduct() {
     try {
-        const apiBase = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-            ? 'http://localhost:3000'
-            : 'https://dominhhuy-dh52300654.up.railway.app';
         const res = await fetch(`${apiBase}/api/products/${productId}`);
         if (!res.ok) { window.location.href = 'index.html'; return; }
         const product = await res.json();
@@ -34,6 +35,21 @@ async function loadProduct() {
         // Mô tả
         const descEl = document.querySelector('.product-desc__content');
         descEl.textContent = product.desc || 'Chưa có mô tả.';
+
+        // Tồn kho / hết hàng
+        const stockEl  = document.querySelector('.product-detail__stock');
+        const cartBtn  = document.querySelector('.product-detail__btn--cart');
+        const buyBtn   = document.querySelector('.product-detail__btn--buy');
+        const qtyWrap  = document.querySelector('.product-detail__qty');
+
+        if (product.stock === 0) {
+            if (stockEl)  { stockEl.textContent = 'Hết hàng'; stockEl.style.color = '#e44d26'; stockEl.style.fontWeight = '600'; }
+            if (cartBtn)  { cartBtn.disabled = true; cartBtn.textContent = 'Hết hàng'; cartBtn.style.opacity = '0.5'; cartBtn.style.cursor = 'not-allowed'; }
+            if (buyBtn)   { buyBtn.disabled  = true; buyBtn.style.opacity  = '0.5'; buyBtn.style.cursor  = 'not-allowed'; }
+            if (qtyWrap)  { qtyWrap.style.display = 'none'; }
+        } else {
+            if (stockEl)  { stockEl.textContent = `Còn ${product.stock} sản phẩm`; stockEl.style.color = '#4CAF50'; }
+        }
 
         // Nút thêm vào giỏ
         document.querySelector('.product-detail__btn--cart').addEventListener('click', () => {
@@ -63,7 +79,7 @@ async function loadRelated(product) {
     const nextBtn        = document.querySelector('.product-related .product-section__btn--next');
 
     try {
-        const res     = await fetch(`/api/products?category=${encodeURIComponent(product.category)}`);
+        const res     = await fetch(`${apiBase}/api/products?category=${encodeURIComponent(product.category)}`);
         const all     = await res.json();
         const related = all.filter(p => p.id !== productId);
 

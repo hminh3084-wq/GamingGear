@@ -108,9 +108,10 @@
         if (!paged.length) { grid.innerHTML = `<p class="store-empty">Không tìm thấy sản phẩm phù hợp.</p>`; if (paginationEl) paginationEl.innerHTML = ''; return; }
 
         grid.innerHTML = paged.map(p => `
-            <div class="store-card product-card" data-id="${p.id}">
-                <div class="store-card__img-wrap">
+            <div class="store-card product-card" data-id="${p.id}" ${p.stock === 0 ? 'data-out-of-stock="true"' : ''}>
+                <div class="store-card__img-wrap" style="position:relative">
                     <img src="${p.img}" alt="${p.name}" class="product-card__img" loading="lazy">
+                    ${p.stock === 0 ? `<div style="position:absolute;inset:0;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;border-radius:8px 8px 0 0"><span style="color:#fff;font-weight:700;font-size:1.5rem;letter-spacing:1px">HẾT HÀNG</span></div>` : ''}
                 </div>
                 <div class="product-card__info">
                     <span class="product-card__brand">${p.brand}</span>
@@ -119,14 +120,18 @@
                         <span class="product-card__price-current">${p.price}</span>
                         ${p.oldPrice ? `<span class="product-card__price-old">${p.oldPrice}</span>` : ''}
                     </div>
-                    <button class="product-card__btn store-card__add-btn">Thêm Vào Giỏ</button>
+                    <button class="product-card__btn store-card__add-btn" ${p.stock === 0 ? 'disabled style="opacity:0.5;cursor:not-allowed"' : ''}>
+                        ${p.stock === 0 ? 'Hết hàng' : 'Thêm Vào Giỏ'}
+                    </button>
                 </div>
             </div>`).join('');
 
         grid.querySelectorAll('.store-card').forEach(card => {
             card.addEventListener('click', () => window.location.href = `product.html?id=${card.dataset.id}`);
-            card.querySelector('.store-card__add-btn').addEventListener('click', e => {
+            const addBtn = card.querySelector('.store-card__add-btn');
+            addBtn.addEventListener('click', e => {
                 e.stopPropagation();
+                if (addBtn.disabled) return;
                 const p = baseProducts.find(x => x.id === parseInt(card.dataset.id));
                 if (p) addToCart(p, 1);
             });
