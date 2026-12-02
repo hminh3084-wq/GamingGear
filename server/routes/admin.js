@@ -22,7 +22,7 @@ router.get('/stats', async (req, res) => {
         const today = new Date().toISOString().slice(0, 10);
         const [[{ doanhThuHomNay }]] = await pool.execute(
             `SELECT COALESCE(SUM(tongtien),0) AS doanhThuHomNay FROM DonHang
-             WHERE DATE(CONVERT_TZ(ngaydat,'+00:00','+07:00'))=DATE(CONVERT_TZ(NOW(),'+00:00','+07:00'))
+             WHERE DATE(DATE_ADD(ngaydat,INTERVAL 7 HOUR))=DATE(DATE_ADD(NOW(),INTERVAL 7 HOUR))
              AND trangthaidonhang!=?`,
             [S.HUY]
         );
@@ -48,47 +48,47 @@ router.get('/stats', async (req, res) => {
 router.get('/revenue', async (req, res) => {
     const { type = 'month' } = req.query;
     try {
+        // Dùng DATE_ADD thay CONVERT_TZ vì một số MySQL không hỗ trợ timezone tables
         let query;
-        // Dùng CONVERT_TZ để đổi sang UTC+7 (Việt Nam)
         if (type === 'day') {
-            query = `SELECT DATE_FORMAT(CONVERT_TZ(ngaydat,'+00:00','+07:00'),'%H:00') AS label,
+            query = `SELECT DATE_FORMAT(DATE_ADD(ngaydat, INTERVAL 7 HOUR),'%H:00') AS label,
                      COALESCE(SUM(tongtien),0) AS revenue
                      FROM DonHang
-                     WHERE DATE(CONVERT_TZ(ngaydat,'+00:00','+07:00'))=DATE(CONVERT_TZ(NOW(),'+00:00','+07:00'))
+                     WHERE DATE(DATE_ADD(ngaydat,INTERVAL 7 HOUR))=DATE(DATE_ADD(NOW(),INTERVAL 7 HOUR))
                      AND trangthaidonhang!=?
-                     GROUP BY HOUR(CONVERT_TZ(ngaydat,'+00:00','+07:00'))
-                     ORDER BY HOUR(CONVERT_TZ(ngaydat,'+00:00','+07:00'))`;
+                     GROUP BY HOUR(DATE_ADD(ngaydat,INTERVAL 7 HOUR))
+                     ORDER BY HOUR(DATE_ADD(ngaydat,INTERVAL 7 HOUR))`;
         } else if (type === 'week') {
-            query = `SELECT DATE_FORMAT(CONVERT_TZ(ngaydat,'+00:00','+07:00'),'%d/%m') AS label,
+            query = `SELECT DATE_FORMAT(DATE_ADD(ngaydat,INTERVAL 7 HOUR),'%d/%m') AS label,
                      COALESCE(SUM(tongtien),0) AS revenue
                      FROM DonHang
-                     WHERE CONVERT_TZ(ngaydat,'+00:00','+07:00')>=DATE_SUB(CONVERT_TZ(NOW(),'+00:00','+07:00'),INTERVAL 7 DAY)
+                     WHERE DATE_ADD(ngaydat,INTERVAL 7 HOUR)>=DATE_SUB(DATE_ADD(NOW(),INTERVAL 7 HOUR),INTERVAL 7 DAY)
                      AND trangthaidonhang!=?
-                     GROUP BY DATE(CONVERT_TZ(ngaydat,'+00:00','+07:00'))
-                     ORDER BY DATE(CONVERT_TZ(ngaydat,'+00:00','+07:00'))`;
+                     GROUP BY DATE(DATE_ADD(ngaydat,INTERVAL 7 HOUR))
+                     ORDER BY DATE(DATE_ADD(ngaydat,INTERVAL 7 HOUR))`;
         } else if (type === 'year') {
-            query = `SELECT DATE_FORMAT(CONVERT_TZ(ngaydat,'+00:00','+07:00'),'%m/%Y') AS label,
+            query = `SELECT DATE_FORMAT(DATE_ADD(ngaydat,INTERVAL 7 HOUR),'%m/%Y') AS label,
                      COALESCE(SUM(tongtien),0) AS revenue
                      FROM DonHang
-                     WHERE YEAR(CONVERT_TZ(ngaydat,'+00:00','+07:00'))=YEAR(CONVERT_TZ(NOW(),'+00:00','+07:00'))
+                     WHERE YEAR(DATE_ADD(ngaydat,INTERVAL 7 HOUR))=YEAR(DATE_ADD(NOW(),INTERVAL 7 HOUR))
                      AND trangthaidonhang!=?
-                     GROUP BY MONTH(CONVERT_TZ(ngaydat,'+00:00','+07:00'))
-                     ORDER BY MONTH(CONVERT_TZ(ngaydat,'+00:00','+07:00'))`;
+                     GROUP BY MONTH(DATE_ADD(ngaydat,INTERVAL 7 HOUR))
+                     ORDER BY MONTH(DATE_ADD(ngaydat,INTERVAL 7 HOUR))`;
         } else {
-            query = `SELECT DATE_FORMAT(CONVERT_TZ(ngaydat,'+00:00','+07:00'),'%d/%m') AS label,
+            query = `SELECT DATE_FORMAT(DATE_ADD(ngaydat,INTERVAL 7 HOUR),'%d/%m') AS label,
                      COALESCE(SUM(tongtien),0) AS revenue
                      FROM DonHang
-                     WHERE MONTH(CONVERT_TZ(ngaydat,'+00:00','+07:00'))=MONTH(CONVERT_TZ(NOW(),'+00:00','+07:00'))
-                     AND YEAR(CONVERT_TZ(ngaydat,'+00:00','+07:00'))=YEAR(CONVERT_TZ(NOW(),'+00:00','+07:00'))
+                     WHERE MONTH(DATE_ADD(ngaydat,INTERVAL 7 HOUR))=MONTH(DATE_ADD(NOW(),INTERVAL 7 HOUR))
+                     AND YEAR(DATE_ADD(ngaydat,INTERVAL 7 HOUR))=YEAR(DATE_ADD(NOW(),INTERVAL 7 HOUR))
                      AND trangthaidonhang!=?
-                     GROUP BY DATE(CONVERT_TZ(ngaydat,'+00:00','+07:00'))
-                     ORDER BY DATE(CONVERT_TZ(ngaydat,'+00:00','+07:00'))`;
+                     GROUP BY DATE(DATE_ADD(ngaydat,INTERVAL 7 HOUR))
+                     ORDER BY DATE(DATE_ADD(ngaydat,INTERVAL 7 HOUR))`;
         }
         const [rows] = await pool.execute(query, [S.HUY]);
         res.json(rows);
     } catch (err) {
         console.error('Lỗi /admin/revenue:', err.message);
-        res.status(500).json({ error: 'Lỗi server' });
+        res.status(500).json({ error: err.message });
     }
 });
 

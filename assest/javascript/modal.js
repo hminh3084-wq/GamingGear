@@ -33,8 +33,10 @@ function clearSession() {
 function updateLoginBtn() {
     const user    = getUser();
     const profile = JSON.parse(localStorage.getItem('user_profile') || '{}');
-    // Ưu tiên: họ tên trong profile → name từ server → email/username
-    const displayName = profile.name || user?.name || user?.email || '';
+    // Admin chỉ dùng tên từ token, không dùng user_profile
+    const displayName = user?.role === 'admin'
+        ? (user.name || user.email)
+        : (profile.name || user?.name || user?.email || '');
     loginBtn.innerHTML = user
         ? `<i class="fa-regular fa-user"></i><span>${displayName}</span>`
         : `<i class="fa-regular fa-user"></i><span>Đăng nhập</span>`;
