@@ -21,8 +21,10 @@ router.get('/stats', async (req, res) => {
     try {
         const today = new Date().toISOString().slice(0, 10);
         const [[{ doanhThuHomNay }]] = await pool.execute(
-            'SELECT COALESCE(SUM(tongtien),0) AS doanhThuHomNay FROM DonHang WHERE DATE(ngaydat)=? AND trangthaidonhang!=?',
-            [today, S.HUY]
+            `SELECT COALESCE(SUM(tongtien),0) AS doanhThuHomNay FROM DonHang
+             WHERE DATE(CONVERT_TZ(ngaydat,'+00:00','+07:00'))=DATE(CONVERT_TZ(NOW(),'+00:00','+07:00'))
+             AND trangthaidonhang!=?`,
+            [S.HUY]
         );
         const [[{ donHangMoi }]] = await pool.execute(
             'SELECT COUNT(*) AS donHangMoi FROM DonHang WHERE trangthaidonhang=?',
@@ -47,22 +49,40 @@ router.get('/revenue', async (req, res) => {
     const { type = 'month' } = req.query;
     try {
         let query;
+        // Dùng CONVERT_TZ để đổi sang UTC+7 (Việt Nam)
         if (type === 'day') {
-            query = `SELECT DATE_FORMAT(ngaydat,'%H:00') AS label, COALESCE(SUM(tongtien),0) AS revenue
-                     FROM DonHang WHERE DATE(ngaydat)=CURDATE() AND trangthaidonhang!=?
-                     GROUP BY HOUR(ngaydat) ORDER BY HOUR(ngaydat)`;
+            query = `SELECT DATE_FORMAT(CONVERT_TZ(ngaydat,'+00:00','+07:00'),'%H:00') AS label,
+                     COALESCE(SUM(tongtien),0) AS revenue
+                     FROM DonHang
+                     WHERE DATE(CONVERT_TZ(ngaydat,'+00:00','+07:00'))=DATE(CONVERT_TZ(NOW(),'+00:00','+07:00'))
+                     AND trangthaidonhang!=?
+                     GROUP BY HOUR(CONVERT_TZ(ngaydat,'+00:00','+07:00'))
+                     ORDER BY HOUR(CONVERT_TZ(ngaydat,'+00:00','+07:00'))`;
         } else if (type === 'week') {
-            query = `SELECT DATE_FORMAT(ngaydat,'%d/%m') AS label, COALESCE(SUM(tongtien),0) AS revenue
-                     FROM DonHang WHERE ngaydat>=DATE_SUB(CURDATE(),INTERVAL 7 DAY) AND trangthaidonhang!=?
-                     GROUP BY DATE(ngaydat) ORDER BY DATE(ngaydat)`;
+            query = `SELECT DATE_FORMAT(CONVERT_TZ(ngaydat,'+00:00','+07:00'),'%d/%m') AS label,
+                     COALESCE(SUM(tongtien),0) AS revenue
+                     FROM DonHang
+                     WHERE CONVERT_TZ(ngaydat,'+00:00','+07:00')>=DATE_SUB(CONVERT_TZ(NOW(),'+00:00','+07:00'),INTERVAL 7 DAY)
+                     AND trangthaidonhang!=?
+                     GROUP BY DATE(CONVERT_TZ(ngaydat,'+00:00','+07:00'))
+                     ORDER BY DATE(CONVERT_TZ(ngaydat,'+00:00','+07:00'))`;
         } else if (type === 'year') {
-            query = `SELECT DATE_FORMAT(ngaydat,'%m/%Y') AS label, COALESCE(SUM(tongtien),0) AS revenue
-                     FROM DonHang WHERE YEAR(ngaydat)=YEAR(CURDATE()) AND trangthaidonhang!=?
-                     GROUP BY MONTH(ngaydat) ORDER BY MONTH(ngaydat)`;
+            query = `SELECT DATE_FORMAT(CONVERT_TZ(ngaydat,'+00:00','+07:00'),'%m/%Y') AS label,
+                     COALESCE(SUM(tongtien),0) AS revenue
+                     FROM DonHang
+                     WHERE YEAR(CONVERT_TZ(ngaydat,'+00:00','+07:00'))=YEAR(CONVERT_TZ(NOW(),'+00:00','+07:00'))
+                     AND trangthaidonhang!=?
+                     GROUP BY MONTH(CONVERT_TZ(ngaydat,'+00:00','+07:00'))
+                     ORDER BY MONTH(CONVERT_TZ(ngaydat,'+00:00','+07:00'))`;
         } else {
-            query = `SELECT DATE_FORMAT(ngaydat,'%d/%m') AS label, COALESCE(SUM(tongtien),0) AS revenue
-                     FROM DonHang WHERE MONTH(ngaydat)=MONTH(CURDATE()) AND YEAR(ngaydat)=YEAR(CURDATE()) AND trangthaidonhang!=?
-                     GROUP BY DATE(ngaydat) ORDER BY DATE(ngaydat)`;
+            query = `SELECT DATE_FORMAT(CONVERT_TZ(ngaydat,'+00:00','+07:00'),'%d/%m') AS label,
+                     COALESCE(SUM(tongtien),0) AS revenue
+                     FROM DonHang
+                     WHERE MONTH(CONVERT_TZ(ngaydat,'+00:00','+07:00'))=MONTH(CONVERT_TZ(NOW(),'+00:00','+07:00'))
+                     AND YEAR(CONVERT_TZ(ngaydat,'+00:00','+07:00'))=YEAR(CONVERT_TZ(NOW(),'+00:00','+07:00'))
+                     AND trangthaidonhang!=?
+                     GROUP BY DATE(CONVERT_TZ(ngaydat,'+00:00','+07:00'))
+                     ORDER BY DATE(CONVERT_TZ(ngaydat,'+00:00','+07:00'))`;
         }
         const [rows] = await pool.execute(query, [S.HUY]);
         res.json(rows);
