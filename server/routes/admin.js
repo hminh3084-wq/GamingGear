@@ -37,7 +37,7 @@ router.get('/stats', async (req, res) => {
 
 // ── Doanh thu theo thời gian ──────────────────────────────────────────────────
 router.get('/revenue', async (req, res) => {
-    const { type = 'month' } = req.query; // day | week | month | year
+    const { type = 'month' } = req.query;
     try {
         let query;
         if (type === 'day') {
@@ -45,28 +45,34 @@ router.get('/revenue', async (req, res) => {
                 SELECT DATE_FORMAT(ngaydat, '%H:00') AS label,
                        COALESCE(SUM(tongtien), 0) AS revenue
                 FROM DonHang
-                WHERE DATE(ngaydat) = CURDATE() AND trangthaidonhang != 'Đã hủy'
+                WHERE DATE(ngaydat) = CURDATE()
+                  AND trangthaidonhang NOT IN ('Đã hủy')
                 GROUP BY HOUR(ngaydat) ORDER BY HOUR(ngaydat)`;
         } else if (type === 'week') {
             query = `
                 SELECT DATE_FORMAT(ngaydat, '%d/%m') AS label,
                        COALESCE(SUM(tongtien), 0) AS revenue
                 FROM DonHang
-                WHERE ngaydat >= DATE_SUB(CURDATE(), INTERVAL 7 DAY) AND trangthaidonhang != 'Đã hủy'
+                WHERE ngaydat >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)
+                  AND trangthaidonhang NOT IN ('Đã hủy')
                 GROUP BY DATE(ngaydat) ORDER BY DATE(ngaydat)`;
         } else if (type === 'year') {
             query = `
                 SELECT DATE_FORMAT(ngaydat, '%m/%Y') AS label,
                        COALESCE(SUM(tongtien), 0) AS revenue
                 FROM DonHang
-                WHERE YEAR(ngaydat) = YEAR(CURDATE()) AND trangthaidonhang != 'Đã hủy'
+                WHERE YEAR(ngaydat) = YEAR(CURDATE())
+                  AND trangthaidonhang NOT IN ('Đã hủy')
                 GROUP BY MONTH(ngaydat) ORDER BY MONTH(ngaydat)`;
         } else {
+            // month — lấy tất cả ngày trong tháng hiện tại có đơn
             query = `
                 SELECT DATE_FORMAT(ngaydat, '%d/%m') AS label,
                        COALESCE(SUM(tongtien), 0) AS revenue
                 FROM DonHang
-                WHERE MONTH(ngaydat) = MONTH(CURDATE()) AND YEAR(ngaydat) = YEAR(CURDATE()) AND trangthaidonhang != 'Đã hủy'
+                WHERE MONTH(ngaydat) = MONTH(CURDATE())
+                  AND YEAR(ngaydat) = YEAR(CURDATE())
+                  AND trangthaidonhang NOT IN ('Đã hủy')
                 GROUP BY DATE(ngaydat) ORDER BY DATE(ngaydat)`;
         }
         const [rows] = await pool.execute(query);

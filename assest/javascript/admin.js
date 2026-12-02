@@ -145,7 +145,15 @@
                 scales: {
                     y: {
                         beginAtZero: true,
-                        ticks: { callback: v => v === 0 ? '0' : (v/1e6).toFixed(1) + 'tr' }
+                        suggestedMax: values.every(v => v === 0) ? 1000000 : undefined,
+                        ticks: {
+                            callback: v => {
+                                if (v === 0) return '0';
+                                if (v >= 1e9) return (v/1e9).toFixed(1) + 'tỷ';
+                                if (v >= 1e6) return (v/1e6).toFixed(1) + 'tr';
+                                return (v/1e3).toFixed(0) + 'k';
+                            }
+                        }
                     }
                 }
             }
