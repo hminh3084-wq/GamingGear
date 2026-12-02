@@ -88,7 +88,6 @@ router.get('/', async (req, res) => {
         await conn.execute('DELETE FROM ChiTietDonHang WHERE 1=1');
         await conn.execute('DELETE FROM SanPham WHERE 1=1');
         await conn.execute('ALTER TABLE SanPham AUTO_INCREMENT = 1');
-
         for (const p of PRODUCTS) {
             const [dmRows] = await conn.execute('SELECT id FROM DanhMuc WHERE slug = ?', [p.category]);
             if (!dmRows.length) continue;
@@ -117,6 +116,24 @@ router.get('/', async (req, res) => {
         res.json({ success: true, total: PRODUCTS.length, message: 'Seed thành công!' });
     } catch (err) {
         console.error('Seed error:', err.message);
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// GET /api/seed/admin — tạo tài khoản admin trên Railway
+router.get('/admin', async (req, res) => {
+    const key = req.query.key;
+    if (key !== 'luisgaf2026') return res.status(403).json({ error: 'Forbidden' });
+    try {
+        const bcrypt = require('bcryptjs');
+        const hash   = await bcrypt.hash('123456', 10);
+        await pool.execute(`
+            INSERT INTO NguoiDung (email, matkhau, hoten, role)
+            VALUES (?, ?, ?, ?)
+            ON DUPLICATE KEY UPDATE matkhau = VALUES(matkhau), role = VALUES(role)
+        `, ['dominhhuy', hash, 'Admin', 'admin']);
+        res.json({ success: true, message: 'Admin đã được tạo: dominhhuy / 123456' });
+    } catch (err) {
         res.status(500).json({ error: err.message });
     }
 });
