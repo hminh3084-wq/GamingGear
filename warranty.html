@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tra Cứu Bảo Hành - LuisGaf Store</title>
+    <link rel="icon" type="images/png" href="./assest/img/logo_header.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="./assest/css/base.css">
+    <link rel="stylesheet" href="./assest/css/main.css">
+    <link rel="stylesheet" href="./assest/css/grid.css">
+    <link rel="stylesheet" href="./assest/css/responsive.css">
+    <link rel="stylesheet" href="./assest/fonts/fontawesome-free-7.1.0-web/fontawesome-free-7.1.0-web/css/all.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .warranty-page { padding: 40px 0 60px; background: #f5f5f5; min-height: 60vh; }
+
+        .warranty-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+            margin-bottom: 24px;
+        }
+
+        .warranty-title { font-size: 2.4rem; font-weight: 700; margin-bottom: 6px; }
+        .warranty-subtitle { font-size: 1.4rem; color: #888; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid #eee; }
+
+        .warranty-hint { font-size: 1.3rem; color: #666; margin-bottom: 14px; }
+
+        .warranty-form {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .warranty-form input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 16px;
+            border: 1.5px solid #ddd;
+            border-radius: 8px;
+            font-size: 1.5rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .warranty-form input:focus { border-color: #e44d26; }
+        .warranty-form input::placeholder { color: #bbb; }
+        .warranty-btn {
+            padding: 12px 28px;
+            background: #e44d26;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .warranty-btn:hover { background: #c43d1a; }
+
+        .warranty-error {
+            color: #e44d26;
+            font-size: 1.4rem;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* Kết quả */
+        .warranty-result { display: none; }
+        .warranty-result.show { display: block; }
+
+        .warranty-result__header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .warranty-result__order { font-size: 1.3rem; color: #888; }
+        .warranty-result__order strong { font-size: 1.8rem; color: #1a1a2e; }
+        .warranty-result__date { font-size: 1.4rem; color: #666; }
+
+        .warranty-item {
+            border: 1.5px solid #eee;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 14px;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            transition: border-color 0.2s;
+        }
+        .warranty-item:hover { border-color: #e44d26; }
+        .warranty-item__img {
+            width: 80px; height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #f5f5f5;
+            flex-shrink: 0;
+        }
+        .warranty-item__info { flex: 1; }
+        .warranty-item__name { font-size: 1.5rem; font-weight: 600; margin-bottom: 6px; color: #1a1a2e; }
+        .warranty-item__meta { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 8px; }
+        .warranty-item__tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 1.3rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+        .warranty-item__tag--date { background: #e3f2fd; color: #1565c0; }
+        .warranty-item__tag--warranty { background: #e8f5e9; color: #2e7d32; font-weight: 600; }
+        .warranty-item__tag--no-warranty { background: #f5f5f5; color: #999; }
+        .warranty-item__tag--expired { background: #ffebee; color: #c62828; }
+        .warranty-item__expire {
+            font-size: 1.3rem;
+            color: #888;
+            margin-top: 6px;
+        }
+
+        .warranty-status-badge {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .badge-valid   { background: #e8f5e9; color: #2e7d32; }
+        .badge-expired { background: #ffebee; color: #c62828; }
+        .badge-none    { background: #f5f5f5; color: #999; }
+
+        @media (max-width: 600px) {
+            .warranty-form { flex-direction: column; }
+            .warranty-form input, .warranty-btn { width: 100%; }
+            .warranty-item { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+<div class="main">
+    <!-- Header -->
+    <div class="header">
+        <div class="grid wide">
+            <div class="header__main">
+                <a href="index.html" class="header__logo">
+                    <img src="./assest/img/logo_header.png" alt="Logo" class="header__logo-img">
+                    <span class="header__logo-name">LuisGaf Store</span>
+                </a>
+                <button class="header__menu-btn"><i class="fa-solid fa-bars"></i> Danh mục</button>
+                <form class="header__search">
+                    <input type="text" class="header__search-input" placeholder="Bạn cần tìm gì?">
+                    <button class="header__search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+                <div class="header__utils">
+                    <a href="" class="header__utils-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <div class="header__utils-info">
+                            <span class="header__utils-label">Hotline</span>
+                            <span class="header__utils-value">1800.6301</span>
+                        </div>
+                    </a>
+                    <a href="order-tracking.html" class="header__utils-item">
+                        <i class="fa-solid fa-file-lines"></i>
+                        <div class="header__utils-info">
+                            <span class="header__utils-label">Tra cứu</span>
+                            <span class="header__utils-value">Đơn hàng</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="header__cart">
+                    <div class="header__cart-wrap">
+                        <i class="fa-solid fa-cart-shopping header__cart-icon"></i>
+                        <span class="header__cart-badge">0</span>
+                        <span class="header__cart-label">Giỏ hàng</span>
+                    </div>
+                    <div class="header__cart-dropdown">
+                        <ul class="header__cart-list"></ul>
+                        <div class="header__cart-footer">
+                            <div class="header__cart-total">
+                                <span class="header__cart-total-label">Tổng tiền (<span class="header__cart-count">0</span>) sản phẩm</span>
+                                <span class="header__cart-total-price">0đ</span>
+                            </div>
+                            <a href="cart-detail.html" class="header__cart-view-btn">Xem giỏ hàng</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="" class="header__login">
+                    <i class="fa-regular fa-user"></i><span>Đăng nhập</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nội dung -->
+    <div class="warranty-page">
+        <div class="grid wide">
+
+            <!-- Form tra cứu -->
+            <div class="warranty-card">
+                <h1 class="warranty-title"><i class="bi bi-shield-check" style="color:#e44d26"></i> Tra cứu bảo hành</h1>
+                <p class="warranty-subtitle">Kiểm tra thời hạn bảo hành sản phẩm theo mã đơn hàng và số điện thoại.</p>
+
+                <p class="warranty-hint"><i class="fa-solid fa-circle-info" style="color:#e44d26"></i> Quý khách vui lòng nhập đầy đủ 2 thông tin để tra cứu bảo hành.</p>
+
+                <div class="warranty-form">
+                    <input type="tel" id="warranty-phone" placeholder="Số điện thoại" maxlength="15">
+                    <input type="text" id="warranty-code"  placeholder="Mã đơn hàng (ví dụ: DH01)" style="text-transform:uppercase">
+                    <button class="warranty-btn" id="warranty-btn">
+                        <i class="fa-solid fa-magnifying-glass"></i> Tra cứu
+                    </button>
+                </div>
+                <p class="warranty-error" id="warranty-error"></p>
+            </div>
+
+            <!-- Kết quả -->
+            <div class="warranty-result" id="warranty-result">
+                <div class="warranty-card">
+                    <div class="warranty-result__header">
+                        <div>
+                            <div class="warranty-result__order">Mã đơn hàng: <strong id="result-code"></strong></div>
+                            <div class="warranty-result__date" id="result-date"></div>
+                        </div>
+                        <div style="font-size:1.4rem; color:#2e7d32; font-weight:600;">
+                            <i class="fa-solid fa-circle-check"></i> Tìm thấy đơn hàng
+                        </div>
+                    </div>
+                    <div id="result-items"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="grid wide">
+            <div class="row sm-gutter">
+                <div class="col l-4 m-4 c-12">
+                    <a href="/" class="footer__logo">
+                        <img src="./assest/img/logo_header.png" alt="" class="footer__logo-img">
+                        <span class="footer__logo-name">LuisGaf Store</span>
+                    </a>
+                    <p class="footer__desc">Thực tập chuyên ngành</p>
+                </div>
+                <div class="col l-4 m-4 c-12">
+                    <h3 class="footer__heading">Thông tin</h3>
+                    <ul class="footer__list">
+                        <li class="footer__item"><i class="fa-solid fa-location-dot"></i> 180 Cao Lỗ, Phường 4, Quận 8, TP HCM</li>
+                        <li class="footer__item"><i class="fa-solid fa-phone"></i> Hotline: 1800.6301</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__copyright">© 2026 LuisGaf Store. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Auth -->
+    <div class="modal" id="auth-modal">
+        <div class="modal__overlay"></div>
+        <div class="modal__body">
+            <div class="auth-form auth-form--login" id="form-login">
+                <div class="auth-form__container">
+                    <div class="auth-form__header">
+                        <h3 class="auth-form__heading">Đăng nhập</h3>
+                        <span class="auth-form__switch-btn" id="switch-to-register">Đăng ký</span>
+                    </div>
+                    <div class="auth-form__form">
+                        <div class="auth-form__group"><input type="text" id="login-email" class="auth-form__input" placeholder="Tên đăng nhập"></div>
+                        <div class="auth-form__group"><input type="password" id="login-pass" class="auth-form__input" placeholder="Mật khẩu"></div>
+                    </div>
+                    <div class="auth-form__control">
+                        <button class="btn auth-form__control-back btn--back">TRỞ LẠI</button>
+                        <button class="btn btn--primary" id="btn-login">ĐĂNG NHẬP</button>
+                    </div>
+                </div>
+            </div>
+            <div class="auth-form auth-form--register" id="form-register" style="display:none">
+                <div class="auth-form__container">
+                    <div class="auth-form__header">
+                        <h3 class="auth-form__heading">Đăng ký</h3>
+                        <span class="auth-form__switch-btn" id="switch-to-login">Đăng nhập</span>
+                    </div>
+                    <div class="auth-form__form">
+                        <div class="auth-form__group"><input type="text" id="reg-username" class="auth-form__input" placeholder="Tên đăng nhập"></div>
+                        <div class="auth-form__group"><input type="password" id="reg-pass" class="auth-form__input" placeholder="Mật khẩu"></div>
+                        <div class="auth-form__group"><input type="password" id="reg-repass" class="auth-form__input" placeholder="Nhập lại mật khẩu"></div>
+                    </div>
+                    <div class="auth-form__control">
+                        <button class="btn auth-form__control-back btn--back">TRỞ LẠI</button>
+                        <button class="btn btn--primary" id="btn-register">ĐĂNG KÝ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="profile-modal" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.5); align-items:center; justify-content:center;">
+        <div style="background:#fff; border-radius:12px; width:460px; max-width:95vw; padding:28px; max-height:90vh; overflow-y:auto; position:relative; top:50%; left:50%; transform:translate(-50%,-50%);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                <h3 style="font-size:1.8rem; font-weight:700;">Thông tin cá nhân</h3>
+                <button id="profile-modal-close" style="background:none;border:none;font-size:2.4rem;cursor:pointer;">&times;</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+                <input type="text"  id="profile-name"    placeholder="Họ và tên"     style="padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:1.4rem;outline:none;width:100%">
+                <input type="date"  id="profile-dob"                                  style="padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:1.4rem;outline:none;width:100%">
+                <input type="text"  id="profile-phone"   placeholder="Số điện thoại" style="padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:1.4rem;outline:none;width:100%">
+                <input type="text"  id="profile-address" placeholder="Địa chỉ"       style="padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:1.4rem;outline:none;width:100%">
+                <input type="email" id="profile-email"   placeholder="Email"         style="padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:1.4rem;outline:none;width:100%">
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+                <button id="btn-profile-cancel" style="padding:9px 20px;border:1px solid #ddd;background:#fff;border-radius:8px;cursor:pointer;font-size:1.4rem;">Hủy</button>
+                <button id="btn-profile-save"   style="padding:9px 20px;background:#e44d26;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:1.4rem;font-weight:600;">Lưu</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="./assest/javascript/search.js"></script>
+<script src="./assest/javascript/cart.js"></script>
+<script src="./assest/javascript/menu-category.js"></script>
+<script src="./assest/javascript/modal.js"></script>
+<script>
+(() => {
+    const API = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+        ? 'http://localhost:3000/api'
+        : 'https://dominhhuy-dh52300654.up.railway.app/api';
+
+    const phoneEl   = document.getElementById('warranty-phone');
+    const codeEl    = document.getElementById('warranty-code');
+    const btn       = document.getElementById('warranty-btn');
+    const errorEl   = document.getElementById('warranty-error');
+    const resultEl  = document.getElementById('warranty-result');
+
+    // Auto uppercase mã đơn
+    codeEl.addEventListener('input', () => codeEl.value = codeEl.value.toUpperCase());
+
+    // Enter để tìm
+    [phoneEl, codeEl].forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); }));
+    btn.addEventListener('click', doSearch);
+
+    async function doSearch() {
+        const phone = phoneEl.value.trim();
+        const code  = codeEl.value.trim().toUpperCase();
+
+        errorEl.style.display = 'none';
+        resultEl.classList.remove('show');
+
+        if (!phone || !code) {
+            showError('Vui lòng nhập đầy đủ số điện thoại và mã đơn hàng.');
+            return;
+        }
+
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang tra cứu...';
+
+        try {
+            const res  = await fetch(`${API}/orders/${encodeURIComponent(code)}?phone=${encodeURIComponent(phone)}`);
+            const data = await res.json();
+
+            if (!res.ok) {
+                showError(data.error || 'Không tìm thấy đơn hàng. Vui lòng kiểm tra lại mã đơn và số điện thoại.');
+                return;
+            }
+
+            renderResult(data);
+        } catch {
+            showError('Lỗi kết nối server. Vui lòng thử lại.');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i> Tra cứu';
+        }
+    }
+
+    function showError(msg) {
+        errorEl.textContent = msg;
+        errorEl.style.display = 'block';
+    }
+
+    function renderResult(order) {
+        const buyDate = new Date(order.date);
+        document.getElementById('result-code').textContent = order.code;
+        document.getElementById('result-date').textContent =
+            `Ngày mua: ${buyDate.toLocaleDateString('vi-VN', { day:'2-digit', month:'2-digit', year:'numeric' })} · Khách hàng: ${order.name}`;
+
+        const itemsHtml = order.items.map(item => {
+            const warranty = item.warranty || '';
+            let expireInfo = '';
+            let badgeClass = 'badge-none';
+            let badgeText  = 'Không có bảo hành';
+            let tagClass   = 'warranty-item__tag--no-warranty';
+            let tagIcon    = 'fa-ban';
+
+            if (warranty) {
+                // Tính ngày hết hạn từ thời gian bảo hành (vd: "12 tháng", "24 tháng")
+                const months = parseInt(warranty);
+                if (!isNaN(months) && months > 0) {
+                    const expireDate = new Date(buyDate);
+                    expireDate.setMonth(expireDate.getMonth() + months);
+                    const now = new Date();
+                    const isExpired = now > expireDate;
+                    const expireDateStr = expireDate.toLocaleDateString('vi-VN', { day:'2-digit', month:'2-digit', year:'numeric' });
+
+                    if (isExpired) {
+                        badgeClass  = 'badge-expired';
+                        badgeText   = 'Hết bảo hành';
+                        tagClass    = 'warranty-item__tag--expired';
+                        tagIcon     = 'fa-shield-xmark';
+                        expireInfo  = `<span class="warranty-item__expire"><i class="fa-solid fa-calendar-xmark" style="color:#c62828"></i> Hết hạn: ${expireDateStr}</span>`;
+                    } else {
+                        // Tính số ngày còn lại
+                        const daysLeft = Math.ceil((expireDate - now) / (1000 * 60 * 60 * 24));
+                        badgeClass  = 'badge-valid';
+                        badgeText   = 'Còn bảo hành';
+                        tagClass    = 'warranty-item__tag--warranty';
+                        tagIcon     = 'fa-shield-halved';
+                        expireInfo  = `<span class="warranty-item__expire"><i class="fa-solid fa-calendar-check" style="color:#2e7d32"></i> Hết hạn: ${expireDateStr} (còn ${daysLeft} ngày)</span>`;
+                    }
+                } else {
+                    // Bảo hành dạng text không phải số tháng
+                    badgeClass = 'badge-valid';
+                    badgeText  = 'Còn bảo hành';
+                    tagClass   = 'warranty-item__tag--warranty';
+                    tagIcon    = 'fa-shield-halved';
+                }
+            }
+
+            return `
+                <div class="warranty-item">
+                    <img src="${item.img}" alt="${item.name}" class="warranty-item__img"
+                         onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22><rect width=%2280%22 height=%2280%22 fill=%22%23eee%22/></svg>'">
+                    <div class="warranty-item__info">
+                        <div class="warranty-item__name">${item.name}</div>
+                        <div class="warranty-item__meta">
+                            <span class="warranty-item__tag warranty-item__tag--date">
+                                <i class="fa-solid fa-calendar-day"></i>
+                                Ngày mua: ${buyDate.toLocaleDateString('vi-VN')}
+                            </span>
+                            <span class="warranty-item__tag ${tagClass}">
+                                <i class="fa-solid ${tagIcon}"></i>
+                                ${warranty ? warranty : 'Không có bảo hành'}
+                            </span>
+                            <span class="warranty-status-badge ${badgeClass}">${badgeText}</span>
+                        </div>
+                        ${expireInfo}
+                    </div>
+                </div>`;
+        }).join('');
+
+        document.getElementById('result-items').innerHTML = itemsHtml;
+        resultEl.classList.add('show');
+        resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+})();
+</script>
+</body>
+</html>

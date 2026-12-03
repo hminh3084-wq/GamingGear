@@ -89,7 +89,8 @@ router.get('/:code', async (req, res) => {
 
         const [items] = await pool.execute(`
             SELECT sp.id, sp.tensp AS name, sp.hinhanh AS img,
-                   ct.soluongmua AS qty, ct.giamua AS price
+                   ct.soluongmua AS qty, ct.giamua AS price,
+                   sp.baohanh AS warranty
             FROM ChiTietDonHang ct
             JOIN SanPham sp ON ct.sanpham_id = sp.id
             WHERE ct.donhang_id = ?
@@ -113,11 +114,12 @@ router.get('/:code', async (req, res) => {
             date:    order.date,
             total:   Number(order.total),
             items:   items.map(i => ({
-                id:    i.id,
-                name:  i.name,
-                img:   './' + i.img,
-                qty:   i.qty,
-                price: Number(i.price).toLocaleString('vi-VN') + 'đ',
+                id:       i.id,
+                name:     i.name,
+                img:      './' + i.img,
+                qty:      i.qty,
+                price:    Number(i.price).toLocaleString('vi-VN') + 'đ',
+                warranty: i.warranty || '',
             })),
         });
 
