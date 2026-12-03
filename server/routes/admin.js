@@ -127,7 +127,8 @@ router.get('/products', async (req, res) => {
             SELECT sp.id, sp.tensp AS name, dm.tendanhmuc AS category, dm.slug,
                    th.tenthuonghieu AS brand, sp.giaban AS price, sp.giagoc AS oldPrice,
                    sp.soluongtonkho AS stock, sp.hinhanh AS img, sp.mota AS \`desc\`,
-                   sp.noibat AS featured, sp.trangthai AS status
+                   sp.noibat AS featured, sp.trangthai AS status,
+                   sp.baohanh AS warranty
             FROM SanPham sp
             JOIN DanhMuc dm ON sp.danhmuc_id=dm.id
             LEFT JOIN ThuongHieu th ON sp.thuonghieu_id=th.id
@@ -147,7 +148,7 @@ router.get('/products', async (req, res) => {
 });
 
 router.post('/products', async (req, res) => {
-    const { name, category, brand, price, oldPrice, stock, img, desc, featured, status } = req.body;
+    const { name, category, brand, price, oldPrice, stock, img, desc, featured, status, warranty } = req.body;
     if (!name || !category || !price) return res.status(400).json({ error: 'Thiếu thông tin' });
     try {
         const [dmRows] = await pool.execute('SELECT id FROM DanhMuc WHERE slug=?', [category]);
@@ -160,8 +161,8 @@ router.post('/products', async (req, res) => {
             else { const [ins] = await pool.execute('INSERT INTO ThuongHieu (tenthuonghieu) VALUES (?)', [brand]); thuonghieu_id = ins.insertId; }
         }
         const [result] = await pool.execute(
-            'INSERT INTO SanPham (tensp,danhmuc_id,thuonghieu_id,giaban,giagoc,soluongtonkho,hinhanh,mota,noibat,trangthai) VALUES (?,?,?,?,?,?,?,?,?,?)',
-            [name, danhmuc_id, thuonghieu_id, price, oldPrice||null, stock||0, img||'', desc||'', featured?1:0, status!==false?1:0]
+            'INSERT INTO SanPham (tensp,danhmuc_id,thuonghieu_id,giaban,giagoc,soluongtonkho,hinhanh,mota,noibat,trangthai,baohanh) VALUES (?,?,?,?,?,?,?,?,?,?,?)',
+            [name, danhmuc_id, thuonghieu_id, price, oldPrice||null, stock||0, img||'', desc||'', featured?1:0, status!==false?1:0, warranty||null]
         );
         res.status(201).json({ success: true, id: result.insertId });
     } catch (err) {
@@ -172,7 +173,7 @@ router.post('/products', async (req, res) => {
 
 router.put('/products/:id', async (req, res) => {
     const id = parseInt(req.params.id);
-    const { name, category, brand, price, oldPrice, stock, img, desc, featured, status } = req.body;
+    const { name, category, brand, price, oldPrice, stock, img, desc, featured, status, warranty } = req.body;
     try {
         const [dmRows] = await pool.execute('SELECT id FROM DanhMuc WHERE slug=?', [category]);
         if (!dmRows.length) return res.status(400).json({ error: 'Danh mục không hợp lệ' });
@@ -184,8 +185,8 @@ router.put('/products/:id', async (req, res) => {
             else { const [ins] = await pool.execute('INSERT INTO ThuongHieu (tenthuonghieu) VALUES (?)', [brand]); thuonghieu_id = ins.insertId; }
         }
         await pool.execute(
-            'UPDATE SanPham SET tensp=?,danhmuc_id=?,thuonghieu_id=?,giaban=?,giagoc=?,soluongtonkho=?,hinhanh=?,mota=?,noibat=?,trangthai=? WHERE id=?',
-            [name, danhmuc_id, thuonghieu_id, price, oldPrice||null, stock||0, img||'', desc||'', featured?1:0, status!==false?1:0, id]
+            'UPDATE SanPham SET tensp=?,danhmuc_id=?,thuonghieu_id=?,giaban=?,giagoc=?,soluongtonkho=?,hinhanh=?,mota=?,noibat=?,trangthai=?,baohanh=? WHERE id=?',
+            [name, danhmuc_id, thuonghieu_id, price, oldPrice||null, stock||0, img||'', desc||'', featured?1:0, status!==false?1:0, warranty||null, id]
         );
         res.json({ success: true });
     } catch (err) {

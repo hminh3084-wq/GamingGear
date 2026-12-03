@@ -23,7 +23,8 @@ router.get('/', async (req, res) => {
                 sp.hinhanh          AS img,
                 sp.mota             AS \`desc\`,
                 sp.noibat           AS featured,
-                sp.soluongtonkho    AS stock
+                sp.soluongtonkho    AS stock,
+                sp.baohanh          AS warranty
             FROM SanPham sp
             JOIN DanhMuc    dm ON sp.danhmuc_id    = dm.id
             LEFT JOIN ThuongHieu th ON sp.thuonghieu_id = th.id
@@ -81,7 +82,8 @@ router.get('/:id', async (req, res) => {
                 sp.giagoc           AS oldPrice,
                 sp.hinhanh          AS img,
                 sp.mota             AS \`desc\`,
-                sp.soluongtonkho    AS stock
+                sp.soluongtonkho    AS stock,
+                sp.baohanh          AS warranty
             FROM SanPham sp
             JOIN DanhMuc    dm ON sp.danhmuc_id    = dm.id
             LEFT JOIN ThuongHieu th ON sp.thuonghieu_id = th.id
@@ -113,6 +115,7 @@ function formatProduct(p) {
         desc:     p.desc || '',
         stock:    p.stock,
         featured: !!p.featured,
+        warranty: p.warranty || '',
     };
 }
 

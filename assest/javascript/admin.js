@@ -243,6 +243,7 @@
                 <td>${CATEGORY_LABELS[p.slug] || p.category}</td>
                 <td>${Number(p.price).toLocaleString('vi-VN')}đ</td>
                 <td class="${p.stock <= 5 ? 'text-red' : ''}">${p.stock}</td>
+                <td>${p.warranty ? `<span style="color:#1976D2;font-size:1.3rem"><i class="fa-solid fa-shield-halved"></i> ${p.warranty}</span>` : '<span style="color:#bbb">—</span>'}</td>
                 <td><span class="badge ${p.status ? 'badge--green' : 'badge--gray'}">${p.status ? 'Đang bán' : 'Ẩn'}</span></td>
                 <td>
                     <button class="action-btn action-btn--edit" onclick="editProduct(${p.id})">Sửa</button>
@@ -288,6 +289,7 @@
         document.getElementById('pf-stock').value    = '';
         document.getElementById('pf-img').value      = '';
         document.getElementById('pf-desc').value     = '';
+        document.getElementById('pf-warranty').value = '';
         document.getElementById('pf-featured').checked = false;
         document.getElementById('pf-status').checked   = true;
         openModal();
@@ -311,6 +313,7 @@
             stock:    document.getElementById('pf-stock').value || 0,
             img:      document.getElementById('pf-img').value.trim(),
             desc:     document.getElementById('pf-desc').value.trim(),
+            warranty: document.getElementById('pf-warranty').value.trim(),
             featured: document.getElementById('pf-featured').checked,
             status:   document.getElementById('pf-status').checked,
         };
@@ -337,6 +340,7 @@
         document.getElementById('pf-stock').value     = p.stock;
         document.getElementById('pf-img').value       = (p.img || '').replace('./', '');
         document.getElementById('pf-desc').value      = p.desc || '';
+        document.getElementById('pf-warranty').value  = p.warranty || '';
         document.getElementById('pf-featured').checked = !!p.featured;
         document.getElementById('pf-status').checked   = !!p.status;
         openModal();

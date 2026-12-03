@@ -36,6 +36,17 @@ async function loadProduct() {
         const descEl = document.querySelector('.product-desc__content');
         descEl.textContent = product.desc || 'Chưa có mô tả.';
 
+        // Bảo hành
+        const warrantyEl = document.querySelector('.product-detail__warranty');
+        if (warrantyEl) {
+            if (product.warranty) {
+                warrantyEl.querySelector('span').textContent = `Bảo hành: ${product.warranty}`;
+                warrantyEl.style.display = '';
+            } else {
+                warrantyEl.style.display = 'none';
+            }
+        }
+
         // Tồn kho / hết hàng
         const stockEl  = document.querySelector('.product-detail__stock');
         const cartBtn  = document.querySelector('.product-detail__btn--cart');
