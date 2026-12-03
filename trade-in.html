@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thu Cũ Đổi Mới - LuisGaf Store</title>
+    <link rel="icon" type="images/png" href="./assest/img/logo_header.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="./assest/css/base.css">
+    <link rel="stylesheet" href="./assest/css/main.css">
+    <link rel="stylesheet" href="./assest/css/grid.css">
+    <link rel="stylesheet" href="./assest/css/responsive.css">
+    <link rel="stylesheet" href="./assest/fonts/fontawesome-free-7.1.0-web/fontawesome-free-7.1.0-web/css/all.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .tradein-hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #e44d26 100%);
+            color: #fff;
+            padding: 48px 0 36px;
+            text-align: center;
+        }
+        .tradein-hero__title {
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .tradein-hero__sub {
+            font-size: 1.6rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        .tradein-hero__hotline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            color: #e44d26;
+            font-weight: 700;
+            font-size: 1.8rem;
+            padding: 10px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            margin: 4px;
+        }
+        .tradein-hero__note {
+            font-size: 1.3rem;
+            opacity: 0.8;
+            margin-top: 14px;
+        }
+
+        /* Tab danh mục */
+        .tradein-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 20px 0 10px;
+            border-bottom: 2px solid #eee;
+            margin-bottom: 24px;
+        }
+        .tradein-tab {
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 2px solid #ddd;
+            background: #fff;
+            cursor: pointer;
+            font-size: 1.4rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .tradein-tab:hover { border-color: #e44d26; color: #e44d26; }
+        .tradein-tab.active { background: #e44d26; color: #fff; border-color: #e44d26; }
+
+        /* Bảng giá */
+        .tradein-section { display: none; }
+        .tradein-section.active { display: block; }
+
+        .tradein-section__title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #e44d26;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #e44d26;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tradein-table-wrap {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            overflow: hidden;
+            margin-bottom: 28px;
+        }
+        .tradein-table-label {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 10px 16px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tradein-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1.4rem;
+        }
+        .tradein-table th {
+            background: #f5f5f5;
+            padding: 11px 14px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #eee;
+            color: #333;
+        }
+        .tradein-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #f0f0f0;
+            vertical-align: middle;
+        }
+        .tradein-table tr:last-child td { border-bottom: none; }
+        .tradein-table tr:hover td { background: #fff8f6; }
+        .tradein-table .model { font-weight: 600; color: #1a1a2e; }
+        .tradein-table .brand { color: #555; }
+        .tradein-table .price {
+            font-weight: 700;
+            color: #e44d26;
+            white-space: nowrap;
+        }
+        .tradein-table .price-range { color: #2e7d32; font-weight: 600; }
+        .tradein-table .note { font-size: 1.2rem; color: #888; }
+        .tradein-table .rowspan-model {
+            background: #fff8f6;
+            font-weight: 700;
+            color: #1a1a2e;
+            border-right: 3px solid #e44d26;
+        }
+
+        /* Lưu ý */
+        .tradein-notes {
+            background: #fff3e0;
+            border-left: 4px solid #FF9800;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 24px;
+        }
+        .tradein-notes h4 { font-size: 1.5rem; color: #e65100; margin-bottom: 10px; }
+        .tradein-notes ul { padding-left: 18px; }
+        .tradein-notes li { font-size: 1.4rem; line-height: 1.8; color: #555; }
+
+        .tradein-cta {
+            background: linear-gradient(135deg, #1a1a2e, #e44d26);
+            color: #fff;
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .tradein-cta h3 { font-size: 2rem; margin-bottom: 10px; }
+        .tradein-cta p { font-size: 1.5rem; opacity: 0.9; margin-bottom: 20px; }
+        .tradein-cta a {
+            display: inline-block;
+            background: #fff;
+            color: #e44d26;
+            font-weight: 700;
+            font-size: 1.6rem;
+            padding: 12px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            margin: 4px;
+        }
+        .tradein-cta a:hover { background: #fff3e0; }
+
+        @media (max-width: 768px) {
+            .tradein-table { font-size: 1.2rem; }
+            .tradein-table th, .tradein-table td { padding: 8px 10px; }
+        }
+    </style>
+</head>
+<body>
+<div class="main">
+    <!-- Header -->
+    <div class="header">
+        <div class="grid wide">
+            <div class="header__main">
+                <a href="index.html" class="header__logo">
+                    <img src="./assest/img/logo_header.png" alt="Logo" class="header__logo-img">
+                    <span class="header__logo-name">LuisGaf Store</span>
+                </a>
+                <button class="header__menu-btn">
+                    <i class="fa-solid fa-bars"></i> Danh mục
+                </button>
+                <form class="header__search">
+                    <input type="text" class="header__search-input" placeholder="Bạn cần tìm gì?">
+                    <button class="header__search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+                <div class="header__utils">
+                    <a href="" class="header__utils-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <div class="header__utils-info">
+                            <span class="header__utils-label">Hotline</span>
+                            <span class="header__utils-value">1800.6301</span>
+                        </div>
+                    </a>
+                    <a href="order-tracking.html" class="header__utils-item">
+                        <i class="fa-solid fa-file-lines"></i>
+                        <div class="header__utils-info">
+                            <span class="header__utils-label">Tra cứu</span>
+                            <span class="header__utils-value">Đơn hàng</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="header__cart">
+                    <div class="header__cart-wrap">
+                        <i class="fa-solid fa-cart-shopping header__cart-icon"></i>
+                        <span class="header__cart-badge">0</span>
+                        <span class="header__cart-label">Giỏ hàng</span>
+                    </div>
+                    <div class="header__cart-dropdown">
+                        <ul class="header__cart-list"></ul>
+                        <div class="header__cart-footer">
+                            <div class="header__cart-total">
+                                <span class="header__cart-total-label">Tổng tiền (<span class="header__cart-count">0</span>) sản phẩm</span>
+                                <span class="header__cart-total-price">0đ</span>
+                            </div>
+                            <a href="cart-detail.html" class="header__cart-view-btn">Xem giỏ hàng</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="" class="header__login">
+                    <i class="fa-regular fa-user"></i><span>Đăng nhập</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <div class="tradein-hero">
+        <div class="grid wide">
+            <h1 class="tradein-hero__title"><i class="fa-solid fa-rotate"></i> THU CŨ ĐỔI MỚI</h1>
+            <p class="tradein-hero__sub">Bảng giá thu mua thiết bị gaming & linh kiện cũ – Giá tốt, thanh toán nhanh</p>
+            <div>
+                <a href="tel:18006301" class="tradein-hero__hotline">
+                    <i class="fa-solid fa-phone"></i> Hotline: 1800.6301
+                </a>
+                <a href="tel:18006301" class="tradein-hero__hotline">
+                    <i class="fa-brands fa-square-facebook"></i> Zalo: 1800.6301
+                </a>
+            </div>
+            <p class="tradein-hero__note">⏰ Làm việc: 8:30 – 12:00 và 13:00 – 17:00 | Thứ 2 đến Thứ 7</p>
+            <p class="tradein-hero__note">📍 Bảng giá áp dụng cho khách hàng nâng cấp, thu đổi hàng. Liên hệ trước để được báo giá chính xác.</p>
+        </div>
+    </div>
+
+    <!-- Nội dung chính -->
+    <div class="app__container" style="padding: 24px 0 40px">
+        <div class="grid wide">
+
+            <!-- Lưu ý -->
+            <div class="tradein-notes">
+                <h4><i class="fa-solid fa-triangle-exclamation"></i> Lưu ý quan trọng</h4>
+                <ul>
+                    <li>Giá trên là giá <strong>tham khảo</strong>, giá thực tế phụ thuộc vào tình trạng thiết bị.</li>
+                    <li>Thiết bị còn bảo hành chính hãng sẽ được thu với giá <strong>cao hơn</strong>.</li>
+                    <li>Vui lòng liên hệ <strong>Hotline 1800.6301</strong> để được định giá chính xác trước khi mang đến.</li>
+                    <li>Giá có thể thay đổi theo thị trường, không báo trước.</li>
+                </ul>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tradein-tabs">
+                <button class="tradein-tab active" data-section="vga">🖥️ Card màn hình (VGA)</button>
+                <button class="tradein-tab" data-section="cpu">⚙️ CPU / Bộ xử lý</button>
+                <button class="tradein-tab" data-section="ram">💾 RAM</button>
+                <button class="tradein-tab" data-section="ssd">💿 SSD / HDD</button>
+                <button class="tradein-tab" data-section="laptop">💻 Laptop</button>
+                <button class="tradein-tab" data-section="peripheral">🖱️ Phụ kiện gaming</button>
+            </div>
+
+            <!-- Section: VGA -->
+            <div class="tradein-section active" id="section-vga">
+                <h2 class="tradein-section__title"><i class="fa-solid fa-display"></i> Bảng giá thu cũ Card màn hình (VGA)</h2>
+
+                <div class="tradein-table-wrap">
+                    <div class="tradein-table-label"><i class="fa-brands fa-nvidia"></i> NVIDIA GeForce RTX Series</div>
+                    <table class="tradein-table">
+                        <thead><tr><th>Dòng</th><th>Hãng sản xuất</th><th>Giá thu (hết BH)</th><th>Giá thu (còn BH)</th><th>Ghi chú</th></tr></thead>
+                        <tbody>
+                            <tr><td class="model" rowspan="3">RTX 3060 12G</td><td class="brand">PALIT / GALAX / INNO</td><td class="price">4.800.000đ</td><td class="price-range">4.800k – 5.300k</td><td class="note">Tùy thời gian BH</td></tr>
+                            <tr><td class="brand">ZOTAC / COLORFUL</td><td class="price">4.900.000đ</td><td class="price-range">5.000k – 5.500k</td><td class="note">Tùy thời gian BH</td></tr>
+                            <tr><td class="brand">MSI / ASUS / GIGABYTE</td><td class="price">5.000.000đ</td><td class="price-range">5.500k – 6.000k</td><td class="note">Tùy thời gian BH</td></tr>
+
+                            <tr><td class="model" rowspan="3">RTX 3060 Ti</td><td class="brand">PALIT / GALAX / INNO</td><td class="price">4.900.000đ</td><td class="price-range">5.000k – 5.400k</td><td class="note">Tùy thời gian BH</td></tr>
+                            <tr><td class="brand">ZOTAC / COLORFUL</td><td class="price">5.000.000đ</td><td class="price-range">5.100k – 5.500k</td><td class="note">Tùy thời gian BH</td></tr>
+                            <tr><td class="brand">MSI / ASUS / GIGABYTE</td><td class="price">5.100.000đ</td><td class="price-range">5.200k – 5.600k</td><td class="note">Tùy thời gian BH</td></tr>
+
+                            <tr><td class="model" rowspan="3">RTX 3070</td><td class="brand">PALIT / GALAX / INNO</td><td class="price">5.500.000đ</td><td class="price-range">5.600k – 6.200k</td><td class="note">Tùy thời gian BH</td></tr>
+                            <tr><td class="brand">ZOTAC / COLORFUL</td><td class="price">5.600.000đ</td><td class="price-range">5.700k – 6.300k</td><td class="note">Tùy thời gian BH</td></tr>
+                            <tr><td class="brand">MSI / ASUS / GIGABYTE</td><td class="price">5.800.000đ</td><td class="price-range">5.900k – 6.500k</td><td class="note">Tùy thời gian BH</td></tr>
+
+                            <tr><td class="model" rowspan="3">RTX 3080 10G</td><td class="brand">PALIT / GALAX / INNO</td><td class="price">7.000.000đ</td><td class="price-range">7.200k – 8.000k</td><td class="note">Tùy thời gian BH</td></tr>
+                            <tr><td class="brand">ZOTAC / COLORFUL</td><td class="price">7.200.000đ</td><td class="price-range">7.400k – 8.200k</td><td class="note">Tùy thời gian BH</td></tr>
+                            <tr><td class="brand">MSI / ASUS / GIGABYTE</td><td class="price">7.500.000đ</td><td class="price-range">7.700k – 8.500k</td><td class="note">Tùy thời gian BH</td></tr>
+
+                            <tr><td class="model" rowspan="3">RTX 4060</td><td class="brand">PALIT / GALAX / INNO</td><td class="price">6.500.000đ</td><td class="price-range">6.700k – 7.500k</td><td class="note">Tùy thời gian BH</td></tr>
+                            <tr><td class="brand">ZOTAC / COLORFUL</td><td class="price">6.700.000đ</td><td class="price-range">6.900k – 7.700k</td><td class="note">Tùy thời gian BH</td></tr>
+                            <tr><td class="brand">MSI / ASUS / GIGABYTE</td><td class="price">7.000.000đ</td><td class="price-range">7.200k – 8.000k</td><td class="note">Tùy thời gian BH</td></tr>
+
+                            <tr><td class="model" rowspan="3">RTX 4070</td><td class="brand">PALIT / GALAX / INNO</td><td class="price">9.000.000đ</td><td class="price-range">9.500k – 11.000k</td><td class="note">Tùy thời gian BH</td></tr>
+                            <tr><td class="brand">ZOTAC / COLORFUL</td><td class="price">9.200.000đ</td><td class="price-range">9.700k – 11.200k</td><td class="note">Tùy thời gian BH</td></tr>
+                            <tr><td class="brand">MSI / ASUS / GIGABYTE</td><td class="price">9.500.000đ</td><td class="price-range">10.000k – 11.500k</td><td class="note">Tùy thời gian BH</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tradein-table-wrap">
+                    <div class="tradein-table-label"><i class="fa-brands fa-nvidia"></i> NVIDIA GeForce GTX Series</div>
+                    <table class="tradein-table">
+                        <thead><tr><th>Dòng</th><th>Hãng sản xuất</th><th>Giá thu</th><th>Ghi chú</th></tr></thead>
+                        <tbody>
+                            <tr><td class="model" rowspan="3">GTX 1060 6G</td><td class="brand">PALIT / GALAX / INNO</td><td class="price">1.600.000đ</td><td></td></tr>
+                            <tr><td class="brand">ZOTAC / COLORFUL</td><td class="price">1.700.000đ</td><td></td></tr>
+                            <tr><td class="brand">MSI / ASUS / GIGABYTE</td><td class="price">1.800.000đ</td><td></td></tr>
+
+                            <tr><td class="model" rowspan="3">GTX 1650</td><td class="brand">PALIT / GALAX / INNO / MANLI</td><td class="price">1.500.000đ</td><td class="note">Hết BH; còn BH: 1.500k–1.700k</td></tr>
+                            <tr><td class="brand">ZOTAC / COLORFUL</td><td class="price">1.600.000đ</td><td class="note">Hết BH; còn BH: 1.600k–1.800k</td></tr>
+                            <tr><td class="brand">MSI / ASUS / GIGABYTE</td><td class="price">1.700.000đ</td><td class="note">Hết BH; còn BH: 1.700k–1.900k</td></tr>
+
+                            <tr><td class="model" rowspan="3">GTX 1660 Super/Ti</td><td class="brand">PALIT / GW / GALAX / ZOTAC</td><td class="price">2.200.000đ</td><td class="note">Hết BH; còn BH: 2.200k–2.500k</td></tr>
+                            <tr><td class="brand">COLORFUL</td><td class="price">2.300.000đ</td><td class="note">Hết BH; còn BH: 2.300k–2.600k</td></tr>
+                            <tr><td class="brand">MSI / ASUS / GIGABYTE</td><td class="price">2.400.000đ</td><td class="note">Hết BH; còn BH: 2.500k–2.800k</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tradein-table-wrap">
+                    <div class="tradein-table-label" style="background:#c0392b"><i class="fa-solid fa-fire"></i> AMD Radeon RX Series</div>
+                    <table class="tradein-table">
+                        <thead><tr><th>Dòng</th><th>Hãng sản xuất</th><th>Giá thu (hết BH)</th><th>Giá thu (còn BH)</th><th>Ghi chú</th></tr></thead>
+                        <tbody>
+                            <tr><td class="model" rowspan="2">RX 6600</td><td class="brand">SAPPHIRE / XFX</td><td class="price">3.500.000đ</td><td class="price-range">3.700k – 4.200k</td><td class="note">Tùy thời gian BH</td></tr>
+                            <tr><td class="brand">MSI / ASUS / GIGABYTE</td><td class="price">3.700.000đ</td><td class="price-range">3.900k – 4.400k</td><td class="note">Tùy thời gian BH</td></tr>
+
+                            <tr><td class="model" rowspan="2">RX 6700 XT</td><td class="brand">SAPPHIRE / XFX</td><td class="price">4.500.000đ</td><td class="price-range">4.700k – 5.500k</td><td class="note">Tùy thời gian BH</td></tr>
+                            <tr><td class="brand">MSI / ASUS / GIGABYTE</td><td class="price">4.700.000đ</td><td class="price-range">4.900k – 5.700k</td><td class="note">Tùy thời gian BH</td></tr>
+
+                            <tr><td class="model" rowspan="2">RX 7600</td><td class="brand">SAPPHIRE / XFX</td><td class="price">5.000.000đ</td><td class="price-range">5.200k – 6.000k</td><td class="note">Tùy thời gian BH</td></tr>
+                            <tr><td class="brand">MSI / ASUS / GIGABYTE</td><td class="price">5.200.000đ</td><td class="price-range">5.400k – 6.200k</td><td class="note">Tùy thời gian BH</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Section: CPU -->
+            <div class="tradein-section" id="section-cpu">
+                <h2 class="tradein-section__title"><i class="fa-solid fa-microchip"></i> Bảng giá thu cũ CPU</h2>
+
+                <div class="tradein-table-wrap">
+                    <div class="tradein-table-label">Intel Core Series</div>
+                    <table class="tradein-table">
+                        <thead><tr><th>Dòng CPU</th><th>Giá thu</th><th>Ghi chú</th></tr></thead>
+                        <tbody>
+                            <tr><td class="model">Intel Core i3-12100F</td><td class="price">800.000đ</td><td class="note">Tray/Box còn seal</td></tr>
+                            <tr><td class="model">Intel Core i5-12400F</td><td class="price">1.500.000đ</td><td class="note"></td></tr>
+                            <tr><td class="model">Intel Core i5-13400F</td><td class="price">2.000.000đ</td><td class="note"></td></tr>
+                            <tr><td class="model">Intel Core i7-12700F</td><td class="price">2.500.000đ</td><td class="note"></td></tr>
+                            <tr><td class="model">Intel Core i7-13700F</td><td class="price">3.200.000đ</td><td class="note"></td></tr>
+                            <tr><td class="model">Intel Core i9-12900K</td><td class="price">3.500.000đ</td><td class="note"></td></tr>
+                            <tr><td class="model">Intel Core i9-13900K</td><td class="price">5.000.000đ</td><td class="note"></td></tr>
+                            <tr><td class="model">Intel Core i5-14400F</td><td class="price">2.200.000đ</td><td class="note"></td></tr>
+                            <tr><td class="model">Intel Core i7-14700F</td><td class="price">3.500.000đ</td><td class="note"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tradein-table-wrap">
+                    <div class="tradein-table-label" style="background:#c0392b">AMD Ryzen Series</div>
+                    <table class="tradein-table">
+                        <thead><tr><th>Dòng CPU</th><th>Giá thu</th><th>Ghi chú</th></tr></thead>
+                        <tbody>
+                            <tr><td class="model">AMD Ryzen 5 5600X</td><td class="price">1.200.000đ</td><td class="note"></td></tr>
+                            <tr><td class="model">AMD Ryzen 5 7600X</td><td class="price">2.000.000đ</td><td class="note"></td></tr>
+                            <tr><td class="model">AMD Ryzen 7 5700X</td><td class="price">1.800.000đ</td><td class="note"></td></tr>
+                            <tr><td class="model">AMD Ryzen 7 7700X</td><td class="price">3.000.000đ</td><td class="note"></td></tr>
+                            <tr><td class="model">AMD Ryzen 9 5900X</td><td class="price">2.500.000đ</td><td class="note"></td></tr>
+                            <tr><td class="model">AMD Ryzen 9 7900X</td><td class="price">4.500.000đ</td><td class="note"></td></tr>
+                            <tr><td class="model">AMD Ryzen 9 7950X</td><td class="price">7.000.000đ</td><td class="note"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Section: RAM -->
+            <div class="tradein-section" id="section-ram">
+                <h2 class="tradein-section__title"><i class="fa-solid fa-memory"></i> Bảng giá thu cũ RAM</h2>
+                <div class="tradein-table-wrap">
+                    <div class="tradein-table-label">RAM DDR4 Desktop</div>
+                    <table class="tradein-table">
+                        <thead><tr><th>Dung lượng</th><th>Tốc độ</th><th>Giá thu</th><th>Ghi chú</th></tr></thead>
+                        <tbody>
+                            <tr><td class="model">8GB DDR4</td><td>3200MHz</td><td class="price">150.000đ</td><td class="note">Hãng thường</td></tr>
+                            <tr><td class="model">8GB DDR4</td><td>3200MHz</td><td class="price">200.000đ</td><td class="note">Corsair / Kingston Fury</td></tr>
+                            <tr><td class="model">16GB DDR4</td><td>3200MHz</td><td class="price">280.000đ</td><td class="note">Hãng thường</td></tr>
+                            <tr><td class="model">16GB DDR4</td><td>3200MHz</td><td class="price">350.000đ</td><td class="note">Corsair / Kingston Fury</td></tr>
+                            <tr><td class="model">32GB DDR4</td><td>3200MHz</td><td class="price">550.000đ</td><td class="note">Hãng thường</td></tr>
+                            <tr><td class="model">32GB DDR4</td><td>3600MHz</td><td class="price">650.000đ</td><td class="note">Corsair / G.Skill</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="tradein-table-wrap">
+                    <div class="tradein-table-label">RAM DDR5 Desktop</div>
+                    <table class="tradein-table">
+                        <thead><tr><th>Dung lượng</th><th>Tốc độ</th><th>Giá thu</th><th>Ghi chú</th></tr></thead>
+                        <tbody>
+                            <tr><td class="model">16GB DDR5</td><td>4800MHz</td><td class="price">400.000đ</td><td class="note"></td></tr>
+                            <tr><td class="model">16GB DDR5</td><td>6000MHz</td><td class="price">550.000đ</td><td class="note">Corsair / Kingston</td></tr>
+                            <tr><td class="model">32GB DDR5</td><td>5600MHz</td><td class="price">900.000đ</td><td class="note"></td></tr>
+                            <tr><td class="model">32GB DDR5</td><td>6000MHz</td><td class="price">1.200.000đ</td><td class="note">Corsair / Kingston</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Section: SSD -->
+            <div class="tradein-section" id="section-ssd">
+                <h2 class="tradein-section__title"><i class="bi bi-device-ssd"></i> Bảng giá thu cũ SSD / HDD</h2>
+                <div class="tradein-table-wrap">
+                    <div class="tradein-table-label">SSD NVMe M.2</div>
+                    <table class="tradein-table">
+                        <thead><tr><th>Dung lượng</th><th>Hãng</th><th>Giá thu</th><th>Ghi chú</th></tr></thead>
+                        <tbody>
+                            <tr><td class="model">256GB</td><td class="brand">Samsung / WD</td><td class="price">150.000đ</td><td class="note"></td></tr>
+                            <tr><td class="model">512GB</td><td class="brand">Samsung / WD</td><td class="price">280.000đ</td><td class="note"></td></tr>
+                            <tr><td class="model">1TB</td><td class="brand">Samsung 970 Evo / WD Black</td><td class="price">550.000đ</td><td class="note"></td></tr>
+                            <tr><td class="model">1TB</td><td class="brand">Kingston / PNY / Adata</td><td class="price">400.000đ</td><td class="note"></td></tr>
+                            <tr><td class="model">2TB</td><td class="brand">Samsung / WD</td><td class="price">900.000đ</td><td class="note"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="tradein-table-wrap">
+                    <div class="tradein-table-label">HDD Desktop / Laptop</div>
+                    <table class="tradein-table">
+                        <thead><tr><th>Dung lượng</th><th>Loại</th><th>Giá thu</th><th>Ghi chú</th></tr></thead>
+                        <tbody>
+                            <tr><td class="model">500GB</td><td>HDD 3.5" Desktop</td><td class="price">80.000đ</td><td class="note">Seagate / WD</td></tr>
+                            <tr><td class="model">1TB</td><td>HDD 3.5" Desktop</td><td class="price">150.000đ</td><td class="note">Seagate / WD</td></tr>
+                            <tr><td class="model">2TB</td><td>HDD 3.5" Desktop</td><td class="price">250.000đ</td><td class="note">Seagate / WD</td></tr>
+                            <tr><td class="model">1TB</td><td>HDD 2.5" Laptop</td><td class="price">120.000đ</td><td class="note">Seagate / WD</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Section: Laptop -->
+            <div class="tradein-section" id="section-laptop">
+                <h2 class="tradein-section__title"><i class="fa-solid fa-laptop"></i> Bảng giá thu cũ Laptop</h2>
+                <div class="tradein-table-wrap">
+                    <div class="tradein-table-label">Laptop Gaming</div>
+                    <table class="tradein-table">
+                        <thead><tr><th>Dòng máy</th><th>Cấu hình</th><th>Giá thu tham khảo</th><th>Ghi chú</th></tr></thead>
+                        <tbody>
+                            <tr><td class="model">Acer Nitro 5</td><td>i5 / RTX 3050</td><td class="price">8.000.000đ – 10.000.000đ</td><td class="note">Tùy năm sản xuất, BH</td></tr>
+                            <tr><td class="model">Lenovo Legion 5</td><td>i5-i7 / RTX 3060</td><td class="price">12.000.000đ – 16.000.000đ</td><td class="note">Tùy cấu hình, BH</td></tr>
+                            <tr><td class="model">MSI Katana / Cyborg</td><td>i7 / RTX 4060</td><td class="price">14.000.000đ – 18.000.000đ</td><td class="note">Tùy cấu hình, BH</td></tr>
+                            <tr><td class="model">ASUS ROG / TUF</td><td>i7-i9 / RTX 4070</td><td class="price">18.000.000đ – 25.000.000đ</td><td class="note">Tùy cấu hình, BH</td></tr>
+                            <tr><td class="model">Gigabyte A-Series</td><td>i5-i7 / RTX 3060</td><td class="price">10.000.000đ – 14.000.000đ</td><td class="note">Tùy cấu hình, BH</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="font-size:1.3rem;color:#888;padding:0 4px">* Giá laptop phụ thuộc rất nhiều vào tình trạng thực tế. Vui lòng mang máy đến để được định giá chính xác.</p>
+            </div>
+
+            <!-- Section: Phụ kiện -->
+            <div class="tradein-section" id="section-peripheral">
+                <h2 class="tradein-section__title"><i class="fa-solid fa-computer-mouse"></i> Bảng giá thu cũ Phụ kiện Gaming</h2>
+                <div class="tradein-table-wrap">
+                    <div class="tradein-table-label">Chuột Gaming</div>
+                    <table class="tradein-table">
+                        <thead><tr><th>Sản phẩm</th><th>Giá thu</th><th>Ghi chú</th></tr></thead>
+                        <tbody>
+                            <tr><td class="model">Logitech G102 / G203</td><td class="price">80.000đ – 120.000đ</td><td class="note">Tùy tình trạng</td></tr>
+                            <tr><td class="model">Logitech G Pro X Superlight</td><td class="price">800.000đ – 1.200.000đ</td><td class="note">Tùy phiên bản, BH</td></tr>
+                            <tr><td class="model">Razer Viper Series</td><td class="price">400.000đ – 1.500.000đ</td><td class="note">Tùy dòng, BH</td></tr>
+                            <tr><td class="model">DareU EM901X / EM911T</td><td class="price">150.000đ – 300.000đ</td><td class="note">Tùy tình trạng</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="tradein-table-wrap">
+                    <div class="tradein-table-label">Bàn phím Gaming</div>
+                    <table class="tradein-table">
+                        <thead><tr><th>Sản phẩm</th><th>Giá thu</th><th>Ghi chú</th></tr></thead>
+                        <tbody>
+                            <tr><td class="model">DareU EK98L / EK87</td><td class="price">150.000đ – 300.000đ</td><td class="note">Tùy tình trạng</td></tr>
+                            <tr><td class="model">AULA F99 / S100</td><td class="price">300.000đ – 600.000đ</td><td class="note">Tùy tình trạng</td></tr>
+                            <tr><td class="model">AKKO Series</td><td class="price">500.000đ – 1.500.000đ</td><td class="note">Tùy dòng, BH</td></tr>
+                            <tr><td class="model">Razer BlackWidow Series</td><td class="price">800.000đ – 2.500.000đ</td><td class="note">Tùy dòng, BH</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="tradein-table-wrap">
+                    <div class="tradein-table-label">Màn hình Gaming</div>
+                    <table class="tradein-table">
+                        <thead><tr><th>Dòng màn hình</th><th>Giá thu</th><th>Ghi chú</th></tr></thead>
+                        <tbody>
+                            <tr><td class="model">24" FHD 144Hz</td><td class="price">800.000đ – 1.200.000đ</td><td class="note">Tùy hãng, tình trạng</td></tr>
+                            <tr><td class="model">27" FHD 165Hz</td><td class="price">1.000.000đ – 1.600.000đ</td><td class="note">Tùy hãng, tình trạng</td></tr>
+                            <tr><td class="model">27" 2K 144Hz+</td><td class="price">1.800.000đ – 3.000.000đ</td><td class="note">Tùy hãng, BH</td></tr>
+                            <tr><td class="model">27" 2K 240Hz+</td><td class="price">2.500.000đ – 4.000.000đ</td><td class="note">Tùy hãng, BH</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="tradein-cta">
+                <h3><i class="fa-solid fa-rotate"></i> Muốn bán thiết bị cũ?</h3>
+                <p>Liên hệ ngay để được tư vấn và định giá miễn phí. Thanh toán nhanh, giá tốt nhất thị trường!</p>
+                <a href="tel:18006301"><i class="fa-solid fa-phone"></i> Gọi ngay: 1800.6301</a>
+                <a href="index.html"><i class="fa-solid fa-store"></i> Xem sản phẩm mới</a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="grid wide">
+            <div class="row sm-gutter">
+                <div class="col l-4 m-4 c-12">
+                    <a href="/" class="footer__logo">
+                        <img src="./assest/img/logo_header.png" alt="" class="footer__logo-img">
+                        <span class="footer__logo-name">LuisGaf Store</span>
+                    </a>
+                    <p class="footer__desc">Thực tập chuyên ngành</p>
+                </div>
+                <div class="col l-4 m-4 c-12">
+                    <h3 class="footer__heading">Thông tin</h3>
+                    <ul class="footer__list">
+                        <li class="footer__item"><i class="fa-solid fa-location-dot"></i> Địa chỉ: 180 Cao Lỗ, Phường 4, Quận 8, TP Hồ Chí Minh</li>
+                        <li class="footer__item"><i class="fa-solid fa-envelope"></i> Email: DH52300654@student.stu.edu.vn</li>
+                        <li class="footer__item"><i class="fa-solid fa-phone"></i> Điện thoại: (028) 12 345 678</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__copyright">© 2026 LuisGaf Store. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Auth -->
+    <div class="modal" id="auth-modal">
+        <div class="modal__overlay"></div>
+        <div class="modal__body">
+            <div class="auth-form auth-form--login" id="form-login">
+                <div class="auth-form__container">
+                    <div class="auth-form__header">
+                        <h3 class="auth-form__heading">Đăng nhập</h3>
+                        <span class="auth-form__switch-btn" id="switch-to-register">Đăng ký</span>
+                    </div>
+                    <div class="auth-form__form">
+                        <div class="auth-form__group"><input type="text" id="login-email" class="auth-form__input" placeholder="Tên đăng nhập"></div>
+                        <div class="auth-form__group"><input type="password" id="login-pass" class="auth-form__input" placeholder="Mật khẩu"></div>
+                    </div>
+                    <div class="auth-form__control">
+                        <button class="btn auth-form__control-back btn--back">TRỞ LẠI</button>
+                        <button class="btn btn--primary" id="btn-login">ĐĂNG NHẬP</button>
+                    </div>
+                </div>
+            </div>
+            <div class="auth-form auth-form--register" id="form-register" style="display:none">
+                <div class="auth-form__container">
+                    <div class="auth-form__header">
+                        <h3 class="auth-form__heading">Đăng ký</h3>
+                        <span class="auth-form__switch-btn" id="switch-to-login">Đăng nhập</span>
+                    </div>
+                    <div class="auth-form__form">
+                        <div class="auth-form__group"><input type="text" id="reg-username" class="auth-form__input" placeholder="Tên đăng nhập"></div>
+                        <div class="auth-form__group"><input type="password" id="reg-pass" class="auth-form__input" placeholder="Mật khẩu"></div>
+                        <div class="auth-form__group"><input type="password" id="reg-repass" class="auth-form__input" placeholder="Nhập lại mật khẩu"></div>
+                    </div>
+                    <div class="auth-form__control">
+                        <button class="btn auth-form__control-back btn--back">TRỞ LẠI</button>
+                        <button class="btn btn--primary" id="btn-register">ĐĂNG KÝ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Thông tin cá nhân -->
+    <div id="profile-modal" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.5); align-items:center; justify-content:center;">
+        <div style="background:#fff; border-radius:12px; width:460px; max-width:95vw; padding:28px; max-height:90vh; overflow-y:auto; position:relative; top:50%; left:50%; transform:translate(-50%,-50%);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                <h3 style="font-size:1.8rem; font-weight:700;">Thông tin cá nhân</h3>
+                <button id="profile-modal-close" style="background:none;border:none;font-size:2.4rem;cursor:pointer;color:#666;">&times;</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+                <input type="text"  id="profile-name"    placeholder="Họ và tên"       style="padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:1.4rem;outline:none;width:100%">
+                <input type="date"  id="profile-dob"                                    style="padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:1.4rem;outline:none;width:100%">
+                <input type="text"  id="profile-phone"   placeholder="Số điện thoại"   style="padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:1.4rem;outline:none;width:100%">
+                <input type="text"  id="profile-address" placeholder="Địa chỉ"         style="padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:1.4rem;outline:none;width:100%">
+                <input type="email" id="profile-email"   placeholder="Email"           style="padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:1.4rem;outline:none;width:100%">
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+                <button id="btn-profile-cancel" style="padding:9px 20px;border:1px solid #ddd;background:#fff;border-radius:8px;cursor:pointer;font-size:1.4rem;">Hủy</button>
+                <button id="btn-profile-save"   style="padding:9px 20px;background:#e44d26;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:1.4rem;font-weight:600;">Lưu</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Tab switching
+    document.querySelectorAll('.tradein-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.tradein-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tradein-section').forEach(s => s.classList.remove('active'));
+            tab.classList.add('active');
+            document.getElementById('section-' + tab.dataset.section).classList.add('active');
+        });
+    });
+</script>
+<script src="./assest/javascript/search.js"></script>
+<script src="./assest/javascript/cart.js"></script>
+<script src="./assest/javascript/menu-category.js"></script>
+<script src="./assest/javascript/modal.js"></script>
+</body>
+</html>
