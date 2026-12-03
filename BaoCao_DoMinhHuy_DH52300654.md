@@ -39,8 +39,10 @@ Xây dựng hệ thống website thương mại điện tử chuyên biệt ph�
 
 **1.3.2. Xây dựng trang người dùng và luồng mua sắm**
 - Menu danh mục sản phẩm, lọc theo giá và thương hiệu.
-- Xem chi tiết sản phẩm: hình ảnh, giá cả, thông số kỹ thuật, mô tả và nút thêm vào giỏ hàng.
+- Xem chi tiết sản phẩm: hình ảnh, giá cả, thông số kỹ thuật, mô tả, **thời hạn bảo hành** và nút thêm vào giỏ hàng.
 - Tìm kiếm sản phẩm bằng từ khóa.
+- Trang **thu cũ đổi mới** với bảng giá thu mua thiết bị gaming cũ theo hãng và tình trạng bảo hành.
+- Trang **tra cứu bảo hành** theo mã đơn hàng và số điện thoại.
 
 **1.3.3. Xây dựng hệ thống xác thực tài khoản**
 - Đăng ký, đăng nhập cho khách hàng và quản trị viên.
@@ -52,9 +54,9 @@ Xây dựng hệ thống website thương mại điện tử chuyên biệt ph�
 - Xem trạng thái đơn hàng theo mã đơn và số điện thoại.
 
 **1.3.5. Xây dựng trang quản trị hệ thống**
-- Quản lý sản phẩm: thêm, xóa, sửa thông tin thiết bị điện tử.
-- Quản lý đơn hàng: tiếp nhận, kiểm tra và cập nhật trạng thái.
-- Quản lý kho: theo dõi số lượng tồn kho, cảnh báo sắp hết hàng.
+- Quản lý sản phẩm: thêm, xóa, sửa thông tin thiết bị điện tử, bao gồm **thời hạn bảo hành** từng sản phẩm.
+- Quản lý đơn hàng: tiếp nhận, kiểm tra và cập nhật trạng thái, **tự động trừ/hoàn trả tồn kho**.
+- Quản lý kho: theo dõi số lượng tồn kho, cảnh báo sắp hết hàng (≤ 5).
 - Chỉ cho phép tài khoản quản trị viên truy cập.
 
 **1.3.6. Tích hợp thống kê và báo cáo doanh thu**
@@ -134,6 +136,7 @@ Cơ sở dữ liệu **ThietBiDienTu** trên MySQL gồm 7 bảng chính:
 | mota | TEXT | NULL | Mô tả sản phẩm |
 | noibat | TINYINT(1) | DEFAULT 0 | Hiển thị ở mục bán chạy |
 | trangthai | TINYINT(1) | DEFAULT 1 | 1=đang bán, 0=ẩn |
+| baohanh | VARCHAR(100) | NULL | Thời hạn bảo hành (vd: 12 tháng, 24 tháng) |
 
 **Bảng DonHang**
 
@@ -232,7 +235,9 @@ project/
 ├── cart-detail.html      ← Giỏ hàng
 ├── checkout.html         ← Đặt hàng
 ├── order-tracking.html   ← Tra cứu đơn
-└── admin.html            ← Trang quản trị
+├── admin.html            ← Trang quản trị
+├── trade-in.html         ← Thu cũ đổi mới
+└── warranty.html         ← Tra cứu bảo hành
 ```
 
 ### 3.3. Mô tả giao diện và luồng dữ liệu
@@ -250,7 +255,16 @@ project/
 **Chi tiết sản phẩm (product.html)**
 - Đầu vào: URL param `?id=1`.
 - Xử lý: `product-detail.js` gọi `GET /api/products/:id`.
-- Đầu ra: Ảnh, tên, giá, mô tả, tồn kho. Nếu `stock = 0` → hiển thị "Hết hàng", khóa nút.
+- Đầu ra: Ảnh, tên, giá, mô tả, tồn kho, **thời hạn bảo hành** (màu xanh, icon khiên). Nếu `stock = 0` → hiển thị "Hết hàng", khóa nút.
+
+**Trang thu cũ đổi mới (trade-in.html)**
+- Đầu vào: Không có.
+- Đầu ra: Bảng giá thu mua thiết bị gaming cũ phân theo 6 danh mục (VGA, CPU, RAM, SSD, Laptop, Phụ kiện) với tab chuyển đổi, phân biệt hết BH / còn BH.
+
+**Trang tra cứu bảo hành (warranty.html)**
+- Đầu vào: Số điện thoại + mã đơn hàng.
+- Xử lý: Gọi `GET /api/orders/:code?phone=...` → lấy danh sách sản phẩm trong đơn kèm trường `baohanh`.
+- Đầu ra: Mỗi sản phẩm hiển thị ngày mua, thời hạn bảo hành, ngày hết hạn, số ngày còn lại. Badge **Còn bảo hành** (xanh) / **Hết bảo hành** (đỏ) / **Không có bảo hành** (xám).
 
 **Đặt hàng (checkout.html)**
 - Đầu vào: Thông tin giao hàng (tên, SĐT, địa chỉ), phương thức thanh toán.
@@ -398,7 +412,7 @@ async function init() {
 |---|---|---|
 | 1 | Giao diện trang chủ với banner slider | Hoàn thành |
 | 2 | Danh sách sản phẩm, lọc, tìm kiếm | Hoàn thành |
-| 3 | Chi tiết sản phẩm, hiển thị tồn kho | Hoàn thành |
+| 3 | Chi tiết sản phẩm, hiển thị tồn kho, bảo hành | Hoàn thành |
 | 4 | Giỏ hàng (localStorage) | Hoàn thành |
 | 5 | Đặt hàng, lưu DB | Hoàn thành |
 | 6 | Đăng ký / Đăng nhập, JWT | Hoàn thành |
@@ -408,9 +422,12 @@ async function init() {
 | 10 | Trang admin – Quản lý sản phẩm | Hoàn thành |
 | 11 | Trang admin – Quản lý đơn hàng | Hoàn thành |
 | 12 | Tự động trừ tồn kho khi xác nhận đơn | Hoàn thành |
-| 13 | Thông tin cá nhân, tự điền form checkout | Hoàn thành |
-| 14 | Deploy trực tuyến trên Railway | Hoàn thành |
-| 15 | Responsive mobile | Cơ bản |
+| 13 | Thời hạn bảo hành từng sản phẩm | Hoàn thành |
+| 14 | Tra cứu bảo hành theo mã đơn | Hoàn thành |
+| 15 | Trang thu cũ đổi mới với bảng giá | Hoàn thành |
+| 16 | Thông tin cá nhân, tự điền form checkout | Hoàn thành |
+| 17 | Deploy trực tuyến trên Railway | Hoàn thành |
+| 18 | Responsive mobile | Cơ bản |
 
 ### 5.2. Những điểm chưa hoàn thiện
 
