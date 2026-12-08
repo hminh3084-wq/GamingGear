@@ -61,15 +61,15 @@ body { font-family: 'Roboto', sans-serif; background: #f0f2f5; color: #333; }
 /* ── Stat cards ── */
 .admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
 .admin-stat-card {
-    background: #fff; border-radius: 10px;
-    padding: 20px; border-left: 4px solid;
+    background: #fff; border-radius: 12px;
+    padding: 20px; border: 1px solid #e5e7eb;
 }
-.admin-stat-card--blue  { border-color: #2196F3; }
-.admin-stat-card--orange{ border-color: #FF9800; }
-.admin-stat-card--red   { border-color: #F44336; }
-.admin-stat-card--green { border-color: #4CAF50; }
-.admin-stat-card__label { font-size: 1.3rem; color: #888; margin-bottom: 6px; }
-.admin-stat-card__value { font-size: 2.4rem; font-weight: 700; }
+.admin-stat-card--blue  { background: #f8fbff; border-color: #dbeafe; }
+.admin-stat-card--orange{ background: #fffaf3; border-color: #fde68a; }
+.admin-stat-card--red   { background: #fff8f8; border-color: #fecaca; }
+.admin-stat-card--green { background: #f6fef9; border-color: #bbf7d0; }
+.admin-stat-card__label { font-size: 1.3rem; color: #59636e; margin-bottom: 6px; }
+.admin-stat-card__value { font-size: 2.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .admin-stat-card--blue  .admin-stat-card__value { color: #2196F3; }
 .admin-stat-card--orange .admin-stat-card__value { color: #FF9800; }
 .admin-stat-card--red   .admin-stat-card__value { color: #F44336; }

@@ -17,8 +17,8 @@
 /* ── Panel tìm kiếm ── */
 .tracking-search {
     background: var(--white-color);
-    border: 1px solid #e8e8e8;
-    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
     padding: 20px 24px;
     margin-bottom: 20px;
 }
@@ -57,27 +57,27 @@
 }
 
 .tracking-search__input:focus {
-    border-color: #1a73e8;
-    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.12);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(227, 0, 25, 0.12);
 }
 
 .tracking-search__btn {
     height: 42px;
     padding: 0 28px;
-    background: #1a73e8;
+    background: var(--primary-color);
     color: var(--white-color);
     border: none;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     font-size: 1.4rem;
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
-    transition: filter 0.15s;
+    transition: background-color 0.15s ease;
     flex-shrink: 0;
 }
 
 .tracking-search__btn:hover {
-    filter: brightness(1.1);
+    background: var(--primary-hover);
 }
 
 .tracking-search__error {
@@ -90,8 +90,8 @@
 /* ── Panel kết quả ── */
 .tracking-result {
     background: var(--white-color);
-    border: 1px solid #e8e8e8;
-    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
     padding: 24px;
 }
 
@@ -118,7 +118,7 @@
 
 .tracking-result__date {
     font-size: 1.3rem;
-    color: #888;
+    color: var(--text-muted);
 }
 
 /* ── Timeline trạng thái ── */
@@ -204,7 +204,7 @@
 
 .tracking-step.done .tracking-step__label,
 .tracking-step.active .tracking-step__label {
-    color: #1a73e8;
+    color: var(--primary-color);
     font-weight: 600;
 }
 
@@ -263,6 +263,10 @@
 @media (max-width: 739px) {
     .tracking-search__row {
         flex-direction: column;
+        align-items: stretch;
+    }
+    .tracking-search__field {
+        width: 100%;
     }
     .tracking-search__btn {
         width: 100%;
@@ -304,23 +308,23 @@
 
 .tracking-empty__text {
     font-size: 1.5rem;
-    color: #999;
+    color: var(--text-muted);
     margin: 0;
 }
 
 .tracking-empty__link {
     display: inline-block;
     margin-top: 4px;
-    padding: 8px 24px;
-    background: #1a73e8;
+    padding: 10px 24px;
+    background: var(--primary-color);
     color: var(--white-color);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     font-size: 1.4rem;
     font-weight: 500;
     text-decoration: none;
-    transition: filter 0.15s;
+    transition: background-color 0.15s ease;
 }
 
 .tracking-empty__link:hover {
-    filter: brightness(1.1);
+    background: var(--primary-hover);
 }

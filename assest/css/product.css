@@ -5,6 +5,9 @@
 
 .product-detail .grid {
     background-color: var(--white-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 20px;
 }
 
 .product-detail__img-wrap {
@@ -54,12 +57,14 @@
     font-size: 2.4rem;
     font-weight: 700;
     color: var(--primary-color);
+    font-variant-numeric: tabular-nums;
 }
 
 .product-detail__price-old {
     font-size: 1.5rem;
-    color: #999;
+    color: var(--text-muted);
     text-decoration: line-through;
+    font-variant-numeric: tabular-nums;
 }
 
 .product-detail__qty {
@@ -137,16 +142,19 @@
 }
 
 .product-detail__btn--buy:hover {
-    background: #ff1a30;
+    background: var(--primary-hover);
 }
 
 .product-desc {
-    padding: 24px 0;
-    margin-top: 16px;
+    padding: 0 0 24px;
+    margin-top: 8px;
 }
 
 .product-desc .grid {
     background-color: var(--white-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding-bottom: 12px;
 }
 
 .product-desc__title {

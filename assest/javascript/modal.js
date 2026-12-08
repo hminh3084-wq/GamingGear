@@ -236,10 +236,10 @@ function closeProfileModal() {
     profileModal.style.display = 'none';
 }
 
-document.getElementById('profile-modal-close').addEventListener('click', closeProfileModal);
-document.getElementById('btn-profile-cancel').addEventListener('click', closeProfileModal);
+document.getElementById('profile-modal-close')?.addEventListener('click', closeProfileModal);
+document.getElementById('btn-profile-cancel')?.addEventListener('click', closeProfileModal);
 
-document.getElementById('btn-profile-save').addEventListener('click', async () => {
+document.getElementById('btn-profile-save')?.addEventListener('click', async () => {
     const info = {
         name:    document.getElementById('profile-name').value.trim(),
         dob:     document.getElementById('profile-dob').value,
