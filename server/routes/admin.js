@@ -2,7 +2,6 @@ const express = require('express');
 const router  = express.Router();
 const pool    = require('../db');
 const { authMiddleware, adminMiddleware } = require('../middleware/auth');
-const invalidateCatalogCache = require('./chat').invalidateCatalogCache;
 
 router.use(authMiddleware, adminMiddleware);
 
@@ -165,7 +164,6 @@ router.post('/products', async (req, res) => {
             'INSERT INTO SanPham (tensp,danhmuc_id,thuonghieu_id,giaban,giagoc,soluongtonkho,hinhanh,mota,noibat,trangthai,baohanh) VALUES (?,?,?,?,?,?,?,?,?,?,?)',
             [name, danhmuc_id, thuonghieu_id, price, oldPrice||null, stock||0, img||'', desc||'', featured?1:0, status!==false?1:0, warranty||null]
         );
-        invalidateCatalogCache();
         res.status(201).json({ success: true, id: result.insertId });
     } catch (err) {
         console.error('Lỗi POST /admin/products:', err.message);
@@ -190,7 +188,6 @@ router.put('/products/:id', async (req, res) => {
             'UPDATE SanPham SET tensp=?,danhmuc_id=?,thuonghieu_id=?,giaban=?,giagoc=?,soluongtonkho=?,hinhanh=?,mota=?,noibat=?,trangthai=?,baohanh=? WHERE id=?',
             [name, danhmuc_id, thuonghieu_id, price, oldPrice||null, stock||0, img||'', desc||'', featured?1:0, status!==false?1:0, warranty||null, id]
         );
-        invalidateCatalogCache();
         res.json({ success: true });
     } catch (err) {
         console.error('Lỗi PUT /admin/products/:id:', err.message);
@@ -202,7 +199,6 @@ router.delete('/products/:id', async (req, res) => {
     const id = parseInt(req.params.id);
     try {
         await pool.execute('DELETE FROM SanPham WHERE id=?', [id]);
-        invalidateCatalogCache();
         res.json({ success: true });
     } catch (err) {
         console.error('Lỗi DELETE /admin/products/:id:', err.message);
@@ -257,7 +253,6 @@ router.put('/orders/:id/status', async (req, res) => {
 
         await conn.execute('UPDATE DonHang SET trangthaidonhang=? WHERE id=?', [status, id]);
         await conn.commit();
-        if (status === S.DA_XN || status === S.HUY) invalidateCatalogCache();
         res.json({ success: true });
     } catch (err) {
         await conn.rollback();

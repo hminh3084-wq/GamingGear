@@ -1,5 +1,0 @@
-.env
-server/.env
-node_modules/
-server/node_modules/
-*.log
