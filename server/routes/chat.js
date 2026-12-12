@@ -32,7 +32,7 @@ router.post('/', async (req, res) => {
                 ...prompt,
                 generationConfig: {
                     temperature:     0.7,
-                    maxOutputTokens: 2048,
+                    maxOutputTokens: 30000,
                 }
             })
         });
