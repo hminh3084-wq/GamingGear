@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
@@ -68,7 +68,7 @@
             display: none;
         }
 
-        /* Kết quả */
+        
         .warranty-result { display: none; }
         .warranty-result.show { display: block; }
 
@@ -143,7 +143,7 @@
 </head>
 <body>
 <div class="main">
-    <!-- Header -->
+    
     <div class="header">
         <div class="grid wide">
             <div class="header__main">
@@ -196,11 +196,11 @@
         </div>
     </div>
 
-    <!-- Nội dung -->
+    
     <div class="warranty-page">
         <div class="grid wide">
 
-            <!-- Form tra cứu -->
+            
             <div class="warranty-card">
                 <h1 class="warranty-title"><i class="bi bi-shield-check" style="color:#e44d26"></i> Tra cứu bảo hành</h1>
                 <p class="warranty-subtitle">Kiểm tra thời hạn bảo hành sản phẩm theo mã đơn hàng và số điện thoại.</p>
@@ -217,7 +217,7 @@
                 <p class="warranty-error" id="warranty-error"></p>
             </div>
 
-            <!-- Kết quả -->
+            
             <div class="warranty-result" id="warranty-result">
                 <div class="warranty-card">
                     <div class="warranty-result__header">
@@ -236,7 +236,7 @@
         </div>
     </div>
 
-    <!-- Footer -->
+    
     <footer class="footer">
         <div class="grid wide">
             <div class="row sm-gutter">
@@ -261,7 +261,7 @@
         </div>
     </footer>
 
-    <!-- Modal Auth -->
+    
     <div class="modal" id="auth-modal">
         <div class="modal__overlay"></div>
         <div class="modal__body">
@@ -336,11 +336,7 @@
     const btn       = document.getElementById('warranty-btn');
     const errorEl   = document.getElementById('warranty-error');
     const resultEl  = document.getElementById('warranty-result');
-
-    // Auto uppercase mã đơn
     codeEl.addEventListener('input', () => codeEl.value = codeEl.value.toUpperCase());
-
-    // Enter để tìm
     [phoneEl, codeEl].forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); }));
     btn.addEventListener('click', doSearch);
 
@@ -397,7 +393,6 @@
             let tagIcon    = 'fa-ban';
 
             if (warranty) {
-                // Tính ngày hết hạn từ thời gian bảo hành (vd: "12 tháng", "24 tháng")
                 const months = parseInt(warranty);
                 if (!isNaN(months) && months > 0) {
                     const expireDate = new Date(buyDate);
@@ -413,7 +408,6 @@
                         tagIcon     = 'fa-shield-xmark';
                         expireInfo  = `<span class="warranty-item__expire"><i class="fa-solid fa-calendar-xmark" style="color:#c62828"></i> Hết hạn: ${expireDateStr}</span>`;
                     } else {
-                        // Tính số ngày còn lại
                         const daysLeft = Math.ceil((expireDate - now) / (1000 * 60 * 60 * 24));
                         badgeClass  = 'badge-valid';
                         badgeText   = 'Còn bảo hành';
@@ -422,7 +416,6 @@
                         expireInfo  = `<span class="warranty-item__expire"><i class="fa-solid fa-calendar-check" style="color:#2e7d32"></i> Hết hạn: ${expireDateStr} (còn ${daysLeft} ngày)</span>`;
                     }
                 } else {
-                    // Bảo hành dạng text không phải số tháng
                     badgeClass = 'badge-valid';
                     badgeText  = 'Còn bảo hành';
                     tagClass   = 'warranty-item__tag--warranty';

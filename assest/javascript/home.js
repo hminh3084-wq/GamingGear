@@ -1,6 +1,4 @@
-/**
- * home.js — Render sản phẩm trang chủ từ API
- */
+
 (() => {
     function productCardHtml(p) {
         return `
@@ -25,17 +23,12 @@
 
     async function init() {
         try {
-            // Lấy tất cả sản phẩm từ API
             const apiBase = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
                 ? 'http://localhost:3000'
                 : 'https://dominhhuy-dh52300654.up.railway.app';
             const res      = await fetch(`${apiBase}/api/products`);
             const products = await res.json();
-
-            // Lưu vào window để product.js dùng (gắn event click/addToCart)
             window.products = products;
-
-            // Render từng section theo category
             document.querySelectorAll('.product-section[data-home-category]').forEach(section => {
                 const cat   = section.dataset.homeCategory;
                 const track = section.querySelector('.product-slider__track');
@@ -44,11 +37,7 @@
                 const filtered = products.filter(p => p.category === cat);
                 track.innerHTML = filtered.map(productCardHtml).join('');
             });
-
-            // Gắn event sau khi đã render (gọi lại product.js logic)
             setupProductEvents();
-
-            // Cập nhật số lượng danh mục nổi bật
             document.querySelectorAll('.featured-category__item').forEach(item => {
                 const cat     = item.dataset.category;
                 const countEl = item.querySelector('.featured-category__count');
@@ -62,7 +51,6 @@
     }
 
     function setupProductEvents() {
-        // Slider nav
         document.querySelectorAll('.product-section').forEach(section => {
             const track   = section.querySelector('.product-slider__track');
             const prevBtn = section.querySelector('.product-section__btn--prev');
@@ -97,16 +85,12 @@
             requestAnimationFrame(sync);
             window.addEventListener('resize', () => requestAnimationFrame(sync));
         });
-
-        // Click card → trang chi tiết
         document.querySelectorAll('.product-card').forEach(card => {
             card.style.cursor = 'pointer';
             card.addEventListener('click', () => {
                 window.location.href = `product.html?id=${card.dataset.id}`;
             });
         });
-
-        // Nút thêm vào giỏ
         document.querySelectorAll('.product-card__btn').forEach(btn => {
             btn.addEventListener('click', e => {
                 e.stopPropagation();

@@ -13,8 +13,6 @@ function goTo(index) {
 document.querySelector('.slider__btn--prev').onclick = () => goTo(current - 1);
 document.querySelector('.slider__btn--next').onclick = () => goTo(current + 1);
 dots.forEach((dot, i) => dot.onclick = () => goTo(i));
-
-// tự chạy mỗi 4 giây
 let timer = setInterval(() => goTo(current + 1), 4000);
 track.parentElement.addEventListener('mouseenter', () => clearInterval(timer));
 track.parentElement.addEventListener('mouseleave', () => {

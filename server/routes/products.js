@@ -1,13 +1,6 @@
 const express = require('express');
 const router  = express.Router();
 const pool    = require('../db');
-
-// GET /api/products               — tất cả sản phẩm
-// GET /api/products?category=...  — lọc theo danh mục
-// GET /api/products/:id           — chi tiết 1 sản phẩm
-// GET /api/products/meta/categories — danh sách danh mục
-
-// ── Lấy danh sách sản phẩm ───────────────────────────────────────────────────
 router.get('/', async (req, res) => {
     try {
         const category = req.query.category;
@@ -47,8 +40,6 @@ router.get('/', async (req, res) => {
         res.status(500).json({ error: 'Lỗi server' });
     }
 });
-
-// ── Danh mục (phải đặt TRƯỚC /:id) ───────────────────────────────────────────
 router.get('/meta/categories', async (req, res) => {
     try {
         const [rows] = await pool.execute(`
@@ -65,8 +56,6 @@ router.get('/meta/categories', async (req, res) => {
         res.status(500).json({ error: 'Lỗi server' });
     }
 });
-
-// ── Chi tiết 1 sản phẩm ──────────────────────────────────────────────────────
 router.get('/:id', async (req, res) => {
     try {
         const id = parseInt(req.params.id, 10);
@@ -99,8 +88,6 @@ router.get('/:id', async (req, res) => {
         res.status(500).json({ error: 'Lỗi server' });
     }
 });
-
-// ── Helper ────────────────────────────────────────────────────────────────────
 function formatProduct(p) {
     const price    = Number(p.price);
     const oldPrice = p.oldPrice ? Number(p.oldPrice) : null;

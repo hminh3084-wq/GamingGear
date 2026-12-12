@@ -1,6 +1,4 @@
-/* ══════════════════════════════════════════
-   Trang tra cứu đơn hàng
-══════════════════════════════════════════ */
+
 .tracking-page {
     padding: 24px 0 48px;
     background: var(--gray-color);
@@ -14,7 +12,7 @@
     margin: 0 0 20px;
 }
 
-/* ── Panel tìm kiếm ── */
+
 .tracking-search {
     background: var(--white-color);
     border: 1px solid var(--border-color);
@@ -87,7 +85,7 @@
     min-height: 1.8rem;
 }
 
-/* ── Panel kết quả ── */
+
 .tracking-result {
     background: var(--white-color);
     border: 1px solid var(--border-color);
@@ -99,7 +97,7 @@
     display: none !important;
 }
 
-/* Header đơn hàng */
+
 .tracking-result__header {
     display: flex;
     justify-content: space-between;
@@ -121,7 +119,7 @@
     color: var(--text-muted);
 }
 
-/* ── Timeline trạng thái ── */
+
 .tracking-timeline {
     display: flex;
     align-items: center;
@@ -130,7 +128,7 @@
     position: relative;
 }
 
-/* Đường kẻ nối */
+
 .tracking-timeline::before {
     content: '';
     position: absolute;
@@ -162,7 +160,7 @@
     position: relative;
 }
 
-/* Đường kẻ tiến trình (màu xanh) */
+
 .tracking-step__line {
     position: absolute;
     top: 14px;
@@ -178,7 +176,7 @@
     display: none;
 }
 
-/* Step đã hoàn thành */
+
 .tracking-step.done .tracking-step__dot {
     background: #1a73e8;
     border-color: #1a73e8;
@@ -188,7 +186,7 @@
     background: #1a73e8;
 }
 
-/* Step hiện tại */
+
 .tracking-step.active .tracking-step__dot {
     background: #1a73e8;
     border-color: #1a73e8;
@@ -208,7 +206,7 @@
     font-weight: 600;
 }
 
-/* ── Bảng sản phẩm ── */
+
 .tracking-table {
     width: 100%;
     border-collapse: collapse;
@@ -235,7 +233,7 @@
     border-bottom: none;
 }
 
-/* ── Footer đơn hàng ── */
+
 .tracking-result__footer {
     display: flex;
     justify-content: space-between;
@@ -257,9 +255,7 @@
     color: var(--primary-color);
 }
 
-/* ══════════════════════════════════════════
-   Responsive
-══════════════════════════════════════════ */
+
 @media (max-width: 739px) {
     .tracking-search__row {
         flex-direction: column;
@@ -279,7 +275,7 @@
     }
 }
 
-/* ── Nhiều đơn hàng ── */
+
 .tracking-divider {
     border: none;
     border-top: 1px dashed #ddd;
@@ -290,7 +286,7 @@
     padding-bottom: 4px;
 }
 
-/* ── Chưa có đơn hàng ── */
+
 .tracking-empty {
     display: flex;
     flex-direction: column;

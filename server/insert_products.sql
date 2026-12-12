@@ -1,7 +1,5 @@
 USE ThietBiDienTu;
 GO
-
--- Thêm thương hiệu còn thiếu
 INSERT INTO ThuongHieu (tenthuonghieu)
 SELECT val FROM (VALUES
     (N'LOGITECH'),(N'AKKO'),(N'RAZER'),(N'E-DRA'),(N'ViewSonic'),
@@ -12,17 +10,11 @@ SELECT val FROM (VALUES
 ) AS T(val)
 WHERE val NOT IN (SELECT tenthuonghieu FROM ThuongHieu);
 GO
-
--- Xóa sản phẩm mẫu cũ nếu có (tránh trùng)
 DELETE FROM SanPham WHERE id <= 56;
 DBCC CHECKIDENT ('SanPham', RESEED, 0);
 GO
-
--- ===================== INSERT 56 SẢN PHẨM =====================
 INSERT INTO SanPham (tensp, danhmuc_id, thuonghieu_id, giagoc, giaban, soluongtonkho, hinhanh, mota, noibat)
 VALUES
-
--- LAPTOP (1-7)
 (N'Laptop gaming Acer Nitro Lite 16 NL16 71G 56WQ',
  (SELECT id FROM DanhMuc WHERE slug='laptop'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu=N'ACER'),
  26790000, 25490000, 10, N'assest/img/lap1.png',
@@ -57,8 +49,6 @@ VALUES
  (SELECT id FROM DanhMuc WHERE slug='laptop'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu=N'LG'),
  17790000, 16500000, 9, N'assest/img/lap7.png',
  N'Màn hình IPS 15.6 inch Full HD, RAM 16GB DDR4, SSD Gen4 512GB, chỉ nặng 1.7kg.', 1),
-
--- PC (8-13)
 (N'PC Intel i5-14400F/ VGA RTX 5060 Ti',
  (SELECT id FROM DanhMuc WHERE slug='pc'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu=N'GAMING'),
  28580000, 25990000, 8, N'assest/img/pc1.jpg',
@@ -88,8 +78,6 @@ VALUES
  (SELECT id FROM DanhMuc WHERE slug='pc'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu=N'GAMING'),
  33120000, 31590000, 5, N'assest/img/pc6.jpg',
  N'CPU i7-14700F 20 nhân 28 luồng, VGA RTX 3050 6GB, RAM 16GB DDR4.', 1),
-
--- BÀN PHÍM (14-18)
 (N'Bàn phím AULA F99 (Xanh dương + Trắng + Tím đậm/ Grey Wood V3 switch) F9908',
  (SELECT id FROM DanhMuc WHERE slug='keyboard'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu=N'AULA'),
  1900000, 1490000, 20, N'assest/img/kb1.png',
@@ -114,8 +102,6 @@ VALUES
  (SELECT id FROM DanhMuc WHERE slug='keyboard'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu=N'RAZER'),
  NULL, 5390000, 12, N'assest/img/kb5.png',
  N'Layout 75% tối ưu hóa, thiết kế Phantom White bán trong suốt với LED RGB.', 1),
-
--- CHUỘT (19-24)
 (N'Chuột Logitech G102 LightSync White',
  (SELECT id FROM DanhMuc WHERE slug='mouse'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu=N'LOGITECH'),
  700000, 410000, 50, N'assest/img/mouse5.jpg',
@@ -145,8 +131,6 @@ VALUES
  (SELECT id FROM DanhMuc WHERE slug='mouse'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu=N'LOGITECH'),
  3890000, 3490000, 8, N'assest/img/mouse4.png',
  N'Lightforce hybrid switch, LIGHTSPEED không dây, cảm biến Hero 25K.', 1),
-
--- MÀN HÌNH (25-34)
 (N'Màn hình E-DRA EGM25F260PVS 25" IPS 260Hz chuyên game',
  (SELECT id FROM DanhMuc WHERE slug='monitor'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu=N'E-DRA'),
  2990000, 2890000, 15, N'assest/img/monitor1.jpg',
@@ -196,8 +180,6 @@ VALUES
  (SELECT id FROM DanhMuc WHERE slug='monitor'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu=N'Asus TUF GAMING'),
  9490000, 8590000, 6, N'assest/img/monitor9.jpg',
  N'27 inch QHD Fast IPS 320Hz, không lo mờ nhòe hay xé hình.', 1),
-
--- RAM (35-42)
 (N'RAM Corsair Dominator Titanium Black 96GB (2x48GB) RGB 6600 DDR5',
  (SELECT id FROM DanhMuc WHERE slug='ram'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu=N'Corsair'),
  39490000, 38590000, 4, N'assest/img/ram1.png',
@@ -237,8 +219,6 @@ VALUES
  (SELECT id FROM DanhMuc WHERE slug='ram'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu=N'Kingston'),
  NULL, 890000, 30, N'assest/img/ram8.png',
  N'DDR4 3600MHz RGB, băng thông 28.8 Gb/s, có tản nhiệt.', 1),
-
--- VGA (43-47)
 (N'Card màn hình ASUS ROG Astral GeForce RTX 5080 16GB GDDR7 Hatsune Miku Edition',
  (SELECT id FROM DanhMuc WHERE slug='vga'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu=N'ASUS'),
  NULL, 54120000, 3, N'assest/img/vga1.png',
@@ -263,8 +243,6 @@ VALUES
  (SELECT id FROM DanhMuc WHERE slug='vga'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu=N'Gigabyte'),
  NULL, 33990000, 5, N'assest/img/vga5.jpg',
  N'AMD Radeon RX 7900 XTX 24GB AORUS Elite, hiệu năng vượt trội.', 1),
-
--- TAI NGHE (48-50)
 (N'Tai nghe HP HYPERX Cloud Earbuds II Red',
  (SELECT id FROM DanhMuc WHERE slug='headphone'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu=N'HYPERX'),
  1090000, 750000, 20, N'assest/img/hp1.jpg',
@@ -279,8 +257,6 @@ VALUES
  (SELECT id FROM DanhMuc WHERE slug='headphone'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu=N'Logitech'),
  2790000, 2390000, 10, N'assest/img/hp2.jpg',
  N'212g nhẹ nhàng, LIGHTSPEED + Bluetooth, pin lâu cho buổi chơi dài.', 1),
-
--- MICRO (51-52)
 (N'Micro HyperX QuadCast 2 Black',
  (SELECT id FROM DanhMuc WHERE slug='mic'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu=N'HyperX'),
  4190000, 3750000, 10, N'assest/img/micro.png',
@@ -290,8 +266,6 @@ VALUES
  (SELECT id FROM DanhMuc WHERE slug='mic'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu=N'HyperX'),
  NULL, 6000000, 6, N'assest/img/micro1.jpg',
  N'Dynamic mic, USB + XLR, phù hợp streamer và podcaster.', 1),
-
--- TAY CẦM (53-56)
 (N'Tay cầm DareU H105 Wireless Trắng Tím',
  (SELECT id FROM DanhMuc WHERE slug='ps'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu=N'DareU'),
  799000, 650000, 25, N'assest/img/tc.png',

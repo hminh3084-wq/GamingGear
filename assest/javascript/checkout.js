@@ -1,6 +1,4 @@
-/**
- * checkout.js — Gửi đơn hàng lên API thay vì localStorage
- */
+
 (() => {
     const orderListEl  = document.getElementById('checkout-order-list');
     const totalEl      = document.getElementById('checkout-total');
@@ -14,19 +12,14 @@
     const errAddress   = document.getElementById('err-address');
 
     if (!orderListEl || !submitBtn) return;
-
-    // ── Tự điền thông tin từ profile nếu đã đăng nhập ────────────────────────
     const profile = JSON.parse(localStorage.getItem('user_profile') || '{}');
     const user    = JSON.parse(localStorage.getItem('admin_user') || localStorage.getItem('user_info') || 'null');
     if (nameInput    && !nameInput.value    && (profile.name    || user?.name))    nameInput.value    = profile.name    || user?.name    || '';
     if (phoneInput   && !phoneInput.value   && profile.phone)                      phoneInput.value   = profile.phone;
     if (addressInput && !addressInput.value && profile.address)                    addressInput.value = profile.address;
-    // ─────────────────────────────────────────────────────────────────────────
 
     function parsePrice(str) { return parseInt((str || '0').replace(/\D/g, ''), 10) || 0; }
     function formatMoney(num) { return num.toLocaleString('vi-VN') + 'đ'; }
-
-    // ── Render đơn hàng từ giỏ hàng ─────────────────────────────────────────
     function renderOrder() {
         const cart = getCart();
         if (!cart.length) { window.location.href = 'cart-detail.html'; return; }
@@ -47,8 +40,6 @@
 
         if (totalEl) totalEl.textContent = formatMoney(grandTotal);
     }
-
-    // ── Validate ─────────────────────────────────────────────────────────────
     function validate() {
         let ok = true;
         if (!nameInput.value.trim()) {
@@ -68,8 +59,6 @@
 
         return ok;
     }
-
-    // ── Đặt hàng → gửi lên API ───────────────────────────────────────────────
     submitBtn.addEventListener('click', async () => {
         if (!validate()) return;
         const cart = getCart();
@@ -99,15 +88,9 @@
 
             const data = await res.json();
             if (!res.ok) throw new Error(data.error || 'Lỗi đặt hàng');
-
-            // Xóa giỏ hàng
             localStorage.removeItem('luisgaf_cart');
             renderCart();
-
-            // Lưu phone để trang tracking tự điền
             sessionStorage.setItem('last_order_phone', phoneInput.value.trim());
-
-            // Chuyển sang trang tra cứu
             window.location.href = `order-tracking.html?code=${encodeURIComponent(data.madon)}`;
 
         } catch (err) {

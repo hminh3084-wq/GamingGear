@@ -5,14 +5,11 @@ const { buildChatRequest } = require('../chat-prompt');
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent';
-
-// POST /api/chat
 router.post('/', async (req, res) => {
     const { message, history = [] } = req.body;
     if (!message) return res.status(400).json({ error: 'Thiếu tin nhắn' });
 
     try {
-        // Lấy danh sách sản phẩm từ DB để truyền vào context
         const [products] = await pool.execute(`
             SELECT sp.tensp AS name, dm.tendanhmuc AS category, dm.slug,
                    th.tenthuonghieu AS brand,
@@ -41,19 +38,38 @@ router.post('/', async (req, res) => {
         });
 
         const data = await response.json();
+        const reply = logGeminiDiagnostics(response, data);
 
         if (!response.ok) {
-            console.error('Gemini error:', JSON.stringify(data));
+            console.error('Gemini API request failed:', data.error?.message || 'Unknown error');
             return res.status(500).json({ error: data.error?.message || 'Lỗi Gemini API' });
         }
 
-        const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Xin lỗi, tôi không hiểu câu hỏi. Bạn có thể nói rõ hơn không?';
-        res.json({ reply });
+        res.json({ reply: reply || 'Xin lỗi, tôi không hiểu câu hỏi. Bạn có thể nói rõ hơn không?' });
 
     } catch (err) {
         console.error('Lỗi /api/chat:', err.message);
         res.status(500).json({ error: 'Lỗi server' });
     }
 });
+
+function logGeminiDiagnostics(response, data) {
+    const candidates = Array.isArray(data.candidates) ? data.candidates : [];
+    const candidate = candidates[0];
+    const parts = Array.isArray(candidate?.content?.parts) ? candidate.content.parts : [];
+    const reply = parts.map(part => typeof part.text === 'string' ? part.text : '').join('');
+
+    console.info('[Gemini diagnostics]', JSON.stringify({
+        httpStatus: response.status,
+        candidateCount: candidates.length,
+        finishReason: candidate?.finishReason || (data.promptFeedback?.blockReason ? 'PROMPT_BLOCKED' : 'MISSING'),
+        promptBlockReason: data.promptFeedback?.blockReason || null,
+        partCount: parts.length,
+        replyCharacters: reply.length,
+        usage: data.usageMetadata || null,
+    }));
+
+    return reply;
+}
 
 module.exports = router;

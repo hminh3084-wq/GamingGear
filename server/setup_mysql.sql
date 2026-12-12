@@ -1,25 +1,15 @@
--- =====================================================================
--- Setup database MySQL cho LuisGaf Store
--- Chạy file này 1 lần để tạo bảng + insert dữ liệu
--- =====================================================================
 
 CREATE DATABASE IF NOT EXISTS ThietBiDienTu CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE ThietBiDienTu;
-
--- ── Bảng DanhMuc ─────────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS DanhMuc (
     id          INT AUTO_INCREMENT PRIMARY KEY,
     tendanhmuc  VARCHAR(100) NOT NULL,
     slug        VARCHAR(50)  NOT NULL UNIQUE
 );
-
--- ── Bảng ThuongHieu ──────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS ThuongHieu (
     id              INT AUTO_INCREMENT PRIMARY KEY,
     tenthuonghieu   VARCHAR(100) NOT NULL UNIQUE
 );
-
--- ── Bảng SanPham ─────────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS SanPham (
     id              INT AUTO_INCREMENT PRIMARY KEY,
     tensp           NVARCHAR(255) NOT NULL,
@@ -35,8 +25,6 @@ CREATE TABLE IF NOT EXISTS SanPham (
     FOREIGN KEY (danhmuc_id)    REFERENCES DanhMuc(id),
     FOREIGN KEY (thuonghieu_id) REFERENCES ThuongHieu(id)
 );
-
--- ── Bảng DonHang ─────────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS DonHang (
     id                      INT AUTO_INCREMENT PRIMARY KEY,
     madon                   VARCHAR(20)  NOT NULL UNIQUE,
@@ -49,8 +37,6 @@ CREATE TABLE IF NOT EXISTS DonHang (
     trangthaidonhang        NVARCHAR(50) DEFAULT 'Chờ xác nhận',
     ngaydat                 DATETIME DEFAULT CURRENT_TIMESTAMP
 );
-
--- ── Bảng ChiTietDonHang ──────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS ChiTietDonHang (
     id          INT AUTO_INCREMENT PRIMARY KEY,
     donhang_id  INT NOT NULL,
@@ -60,8 +46,6 @@ CREATE TABLE IF NOT EXISTS ChiTietDonHang (
     FOREIGN KEY (donhang_id) REFERENCES DonHang(id),
     FOREIGN KEY (sanpham_id) REFERENCES SanPham(id)
 );
-
--- ── Insert DanhMuc ───────────────────────────────────────────────────
 INSERT IGNORE INTO DanhMuc (tendanhmuc, slug) VALUES
 ('Laptop',    'laptop'),
 ('PC',        'pc'),
@@ -73,8 +57,6 @@ INSERT IGNORE INTO DanhMuc (tendanhmuc, slug) VALUES
 ('RAM',       'ram'),
 ('Micro',     'mic'),
 ('Tay cầm',   'ps');
-
--- ── Insert ThuongHieu ────────────────────────────────────────────────
 INSERT IGNORE INTO ThuongHieu (tenthuonghieu) VALUES
 ('ACER'),('LENOVO'),('GIGABYTE'),('MSI'),('LG'),('GAMING'),
 ('AULA'),('AKKO'),('DAREU'),('RAZER'),('LOGITECH'),
@@ -82,11 +64,7 @@ INSERT IGNORE INTO ThuongHieu (tenthuonghieu) VALUES
 ('Corsair'),('Kingmax'),('Adata'),('Skywalker'),('Kingston'),
 ('ASUS'),('ZOTAC'),('HYPERX'),('HyperX'),('DareU'),
 ('Sony'),('Microsoft'),('Logitech'),('MSI');
-
--- ── Insert SanPham ───────────────────────────────────────────────────
 INSERT INTO SanPham (tensp, danhmuc_id, thuonghieu_id, giagoc, giaban, soluongtonkho, hinhanh, mota, noibat) VALUES
-
--- LAPTOP
 ('Laptop gaming Acer Nitro Lite 16 NL16 71G 56WQ',
  (SELECT id FROM DanhMuc WHERE slug='laptop'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu='ACER'),
  26790000, 25490000, 10, 'assest/img/lap1.png', 'Hiệu năng ổn định từ Intel Core i5 thế hệ 13 và RTX 3050.', 1),
@@ -114,8 +92,6 @@ INSERT INTO SanPham (tensp, danhmuc_id, thuonghieu_id, giagoc, giaban, soluongto
 ('Laptop LG Gram Book 15U50T-G.AV56A5',
  (SELECT id FROM DanhMuc WHERE slug='laptop'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu='LG'),
  17790000, 16500000, 9, 'assest/img/lap7.png', 'IPS 15.6 inch Full HD, RAM 16GB DDR4, chỉ nặng 1.7kg.', 1),
-
--- PC
 ('PC Intel i5-14400F/ VGA RTX 5060 Ti',
  (SELECT id FROM DanhMuc WHERE slug='pc'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu='GAMING'),
  28580000, 25990000, 8, 'assest/img/pc1.jpg', 'GIGABYTE B760M, CPU i5-14400F, VGA RTX 5060 Ti 8GB GDDR7.', 1),
@@ -139,8 +115,6 @@ INSERT INTO SanPham (tensp, danhmuc_id, thuonghieu_id, giagoc, giaban, soluongto
 ('PC Intel i7-14700F/ VGA RTX 3050',
  (SELECT id FROM DanhMuc WHERE slug='pc'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu='GAMING'),
  33120000, 31590000, 5, 'assest/img/pc6.jpg', 'CPU i7-14700F 20 nhân 28 luồng, VGA RTX 3050 6GB.', 1),
-
--- BÀN PHÍM
 ('Bàn phím AULA F99 (Xanh dương + Trắng + Tím đậm/ Grey Wood V3 switch) F9908',
  (SELECT id FROM DanhMuc WHERE slug='keyboard'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu='AULA'),
  1900000, 1490000, 20, 'assest/img/kb1.png', 'Thiết kế mới lạ, chất lượng hoàn thiện cao, trải nghiệm gõ êm ái.', 1),
@@ -160,8 +134,6 @@ INSERT INTO SanPham (tensp, danhmuc_id, thuonghieu_id, giagoc, giaban, soluongto
 ('Bàn phím có dây Razer BlackWidow V4 75% Phantom White Edition',
  (SELECT id FROM DanhMuc WHERE slug='keyboard'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu='RAZER'),
  NULL, 5390000, 12, 'assest/img/kb5.png', 'Layout 75%, thiết kế Phantom White bán trong suốt với LED RGB.', 1),
-
--- CHUỘT
 ('Chuột Logitech G102 LightSync White',
  (SELECT id FROM DanhMuc WHERE slug='mouse'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu='LOGITECH'),
  700000, 410000, 50, 'assest/img/mouse5.jpg', 'Led RGB 16.8 triệu màu, đồng bộ LIGHTSYNC.', 1),
@@ -185,8 +157,6 @@ INSERT INTO SanPham (tensp, danhmuc_id, thuonghieu_id, giagoc, giaban, soluongto
 ('Chuột Logitech G502 X Plus LightSpeed White',
  (SELECT id FROM DanhMuc WHERE slug='mouse'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu='LOGITECH'),
  3890000, 3490000, 8, 'assest/img/mouse4.png', 'Lightforce hybrid switch, LIGHTSPEED, cảm biến Hero 25K.', 1),
-
--- MÀN HÌNH
 ('Màn hình E-DRA EGM25F260PVS 25" IPS 260Hz chuyên game',
  (SELECT id FROM DanhMuc WHERE slug='monitor'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu='E-DRA'),
  2990000, 2890000, 15, 'assest/img/monitor1.jpg', 'FAST IPS Full HD 260Hz, 25 inch.', 1),
@@ -226,8 +196,6 @@ INSERT INTO SanPham (tensp, danhmuc_id, thuonghieu_id, giagoc, giaban, soluongto
 ('Màn hình Asus ROG Strix XG27ACMS 27" Fast IPS 2K 320Hz USBC chuyên game',
  (SELECT id FROM DanhMuc WHERE slug='monitor'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu='Asus TUF GAMING'),
  9490000, 8590000, 6, 'assest/img/monitor9.jpg', '27 inch QHD Fast IPS 320Hz.', 1),
-
--- RAM
 ('RAM Corsair Dominator Titanium Black 96GB (2x48GB) RGB 6600 DDR5',
  (SELECT id FROM DanhMuc WHERE slug='ram'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu='Corsair'),
  39490000, 38590000, 4, 'assest/img/ram1.png', 'Tiêu chuẩn cao nhất, kiểm tra nghiêm ngặt cho ép xung.', 1),
@@ -259,8 +227,6 @@ INSERT INTO SanPham (tensp, danhmuc_id, thuonghieu_id, giagoc, giaban, soluongto
 ('RAM Kingston Fury Beast 1x8GB 3600 DDR4 RGB',
  (SELECT id FROM DanhMuc WHERE slug='ram'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu='Kingston'),
  NULL, 890000, 30, 'assest/img/ram8.png', 'DDR4 3600MHz RGB.', 1),
-
--- VGA
 ('Card màn hình ASUS ROG Astral GeForce RTX 5080 16GB GDDR7 Hatsune Miku Edition',
  (SELECT id FROM DanhMuc WHERE slug='vga'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu='ASUS'),
  NULL, 54120000, 3, 'assest/img/vga1.png', 'RTX 5080 16GB GDDR7, 3 quạt, DirectX 12 Ultimate.', 1),
@@ -280,8 +246,6 @@ INSERT INTO SanPham (tensp, danhmuc_id, thuonghieu_id, giagoc, giaban, soluongto
 ('Card Màn Hình Gigabyte Radeon RX 7900 XTX Aorus Elite 24G',
  (SELECT id FROM DanhMuc WHERE slug='vga'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu='GIGABYTE'),
  NULL, 33990000, 5, 'assest/img/vga5.jpg', 'AMD Radeon RX 7900 XTX 24GB AORUS Elite.', 1),
-
--- TAI NGHE
 ('Tai nghe HP HYPERX Cloud Earbuds II Red',
  (SELECT id FROM DanhMuc WHERE slug='headphone'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu='HYPERX'),
  1090000, 750000, 20, 'assest/img/hp1.jpg', 'In-ear chất lượng cao, cải tiến về thiết kế và âm thanh.', 1),
@@ -293,8 +257,6 @@ INSERT INTO SanPham (tensp, danhmuc_id, thuonghieu_id, giagoc, giaban, soluongto
 ('Tai nghe không dây Logitech G325 LIGHTSPEED White',
  (SELECT id FROM DanhMuc WHERE slug='headphone'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu='Logitech'),
  2790000, 2390000, 10, 'assest/img/hp2.jpg', '212g nhẹ nhàng, LIGHTSPEED + Bluetooth.', 1),
-
--- MICRO
 ('Micro HyperX QuadCast 2 Black',
  (SELECT id FROM DanhMuc WHERE slug='mic'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu='HyperX'),
  4190000, 3750000, 10, 'assest/img/micro.png', 'Micro Stream cao cấp cho streamer, chất lượng phòng thu.', 1),
@@ -302,8 +264,6 @@ INSERT INTO SanPham (tensp, danhmuc_id, thuonghieu_id, giagoc, giaban, soluongto
 ('Micro HyperX FlipCast',
  (SELECT id FROM DanhMuc WHERE slug='mic'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu='HyperX'),
  NULL, 6000000, 6, 'assest/img/micro1.jpg', 'Dynamic mic, USB + XLR cho streamer và podcaster.', 1),
-
--- TAY CẦM
 ('Tay cầm DareU H105 Wireless Trắng Tím',
  (SELECT id FROM DanhMuc WHERE slug='ps'), (SELECT id FROM ThuongHieu WHERE tenthuonghieu='DareU'),
  799000, 650000, 25, 'assest/img/tc.png', 'Không dây, Dual motor, Motion Control.', 1),

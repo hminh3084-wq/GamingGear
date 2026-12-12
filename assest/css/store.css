@@ -1,6 +1,4 @@
-/* ══════════════════════════════════════════
-   Breadcrumb
-══════════════════════════════════════════ */
+
 .store-breadcrumb {
     background: var(--white-color);
     border-bottom: 1px solid #eee;
@@ -34,18 +32,14 @@
     font-weight: 500;
 }
 
-/* ══════════════════════════════════════════
-   Layout
-══════════════════════════════════════════ */
+
 .store-layout {
     padding: 16px 0 40px;
     background-color: var(--gray-color);
     min-height: 60vh;
 }
 
-/* ══════════════════════════════════════════
-   Sidebar / Bộ lọc
-══════════════════════════════════════════ */
+
 .store-filter {
     background: var(--white-color);
     border: 1px solid var(--border-color);
@@ -91,7 +85,7 @@
     align-items: center;
 }
 
-/* Checkbox label */
+
 .store-filter__check-label,
 .store-filter__radio-label {
     display: flex;
@@ -117,7 +111,7 @@
     flex-shrink: 0;
 }
 
-/* Giá tùy chỉnh */
+
 .store-filter__price-custom {
     display: flex;
     align-items: center;
@@ -146,7 +140,7 @@
     flex-shrink: 0;
 }
 
-/* Nút áp dụng / xóa */
+
 .store-filter__apply-btn {
     display: block;
     width: 100%;
@@ -184,9 +178,7 @@
     color: var(--primary-color);
 }
 
-/* ══════════════════════════════════════════
-   Khu vực chính (store-main)
-══════════════════════════════════════════ */
+
 .store-main {
     background: var(--white-color);
     border: 1px solid var(--border-color);
@@ -194,7 +186,7 @@
     padding: 18px 20px;
 }
 
-/* ── Toolbar ── */
+
 .store-toolbar {
     display: flex;
     align-items: center;
@@ -242,7 +234,7 @@
     border-color: var(--primary-color);
 }
 
-/* ── Grid 4 cột ── */
+
 .store-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -250,9 +242,9 @@
     margin-bottom: 24px;
 }
 
-/* ── Card ── */
+
 .store-card {
-    min-width: 0;        /* reset min-width từ .product-card để grid 4 cột hoạt động đúng */
+    min-width: 0;        
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
     overflow: hidden;
@@ -298,7 +290,7 @@
     flex: 1;
 }
 
-/* Nút luôn hiện trên store (không ẩn hover) */
+
 .store-card .product-card__btn {
     opacity: 1;
     transform: none;
@@ -310,7 +302,7 @@
     color: var(--white-color);
 }
 
-/* ── Empty state ── */
+
 .store-empty {
     grid-column: 1 / -1;
     text-align: center;
@@ -319,9 +311,7 @@
     color: var(--text-muted);
 }
 
-/* ══════════════════════════════════════════
-   Phân trang
-══════════════════════════════════════════ */
+
 .store-pagination {
     display: flex;
     justify-content: center;
@@ -368,9 +358,7 @@
     font-size: 1.1rem;
 }
 
-/* ══════════════════════════════════════════
-   Responsive
-══════════════════════════════════════════ */
+
 @media (max-width: 1023px) {
     .store-grid {
         grid-template-columns: repeat(3, 1fr);

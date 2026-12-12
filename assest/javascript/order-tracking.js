@@ -1,6 +1,4 @@
-/**
- * order-tracking.js — Tra cứu đơn hàng từ API
- */
+
 (() => {
     const searchCodeEl  = document.getElementById('track-code');
     const searchPhoneEl = document.getElementById('track-phone');
@@ -20,8 +18,6 @@
         const d = new Date(isoStr);
         return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
     }
-
-    // ── HTML 1 đơn hàng ──────────────────────────────────────────────────────
     function orderCardHtml(order) {
         const stepIdx = STATUS_STEPS.indexOf(order.status || 'pending');
 
@@ -76,8 +72,6 @@
         resultEl.hidden = false;
         resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
-
-    // ── Tra cứu theo mã + SĐT ───────────────────────────────────────────────
     async function doSearch() {
         const code  = searchCodeEl?.value.trim().toUpperCase();
         const phone = searchPhoneEl?.value.trim();
@@ -113,13 +107,9 @@
     [searchCodeEl, searchPhoneEl].forEach(el => {
         el?.addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
     });
-
-    // ── Khởi tạo ─────────────────────────────────────────────────────────────
     const autoCode = new URLSearchParams(window.location.search).get('code');
 
     if (autoCode) {
-        // Từ checkout chuyển sang — cần SĐT để tra cứu
-        // Lưu tạm phone vào sessionStorage từ checkout
         const phone = sessionStorage.getItem('last_order_phone');
         if (searchCodeEl) searchCodeEl.value = autoCode;
         if (phone && searchPhoneEl) {
@@ -128,7 +118,6 @@
             doSearch();
         }
     } else {
-        // Vào thẳng → hiện empty (vì không có session, không biết ai đang xem)
         showEmpty();
     }
 })();

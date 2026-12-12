@@ -61,7 +61,7 @@ a {
     margin: 0 16px;
 }
 
-/* Modal */
+
 .modal {
     position: fixed;
     top: 0;
@@ -92,7 +92,7 @@ a {
     animation: growth linear .1s;
 }
 
-/* Category menu */
+
 .category-menu {
     display: none;
     background-color: var(--white-color);
@@ -125,7 +125,7 @@ a {
     color: var(--white-color);
 }
 
-/* btn style */
+
 .btn {
     min-width: 142px;
     height: 36px;

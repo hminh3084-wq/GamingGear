@@ -4,8 +4,6 @@ const pool    = require('../db');
 const { authMiddleware, adminMiddleware } = require('../middleware/auth');
 
 router.use(authMiddleware, adminMiddleware);
-
-// Dùng biến thay vì hardcode tiếng Việt trong SQL để tránh lỗi encoding
 const S = {
     HUY:          '\u0110\u00e3 h\u1ee7y',
     CHO_XN:       'Ch\u1edd x\u00e1c nh\u1eadn',
@@ -15,8 +13,6 @@ const S = {
     KHACH:        'khach',
     COD:          'COD',
 };
-
-// ── Thống kê tổng quan ──────────────────────────────────────────────────────
 router.get('/stats', async (req, res) => {
     try {
         const today = new Date().toISOString().slice(0, 10);
@@ -43,8 +39,6 @@ router.get('/stats', async (req, res) => {
         res.status(500).json({ error: 'Lỗi server' });
     }
 });
-
-// ── Doanh thu theo thời gian ───────────────────────────────────────────────
 router.get('/revenue', async (req, res) => {
     const { type = 'month' } = req.query;
     try {
@@ -99,8 +93,6 @@ router.get('/revenue', async (req, res) => {
         res.status(500).json({ error: err.message });
     }
 });
-
-// ── Top sản phẩm bán chạy ─────────────────────────────────────────────────
 router.get('/top-products', async (req, res) => {
     try {
         const [rows] = await pool.execute(
@@ -118,8 +110,6 @@ router.get('/top-products', async (req, res) => {
         res.status(500).json({ error: 'Lỗi server' });
     }
 });
-
-// ── Quản lý sản phẩm ──────────────────────────────────────────────────────
 router.get('/products', async (req, res) => {
     try {
         const { search = '', category = '', stock = '' } = req.query;
@@ -205,8 +195,6 @@ router.delete('/products/:id', async (req, res) => {
         res.status(500).json({ error: 'Lỗi server' });
     }
 });
-
-// ── Quản lý đơn hàng ──────────────────────────────────────────────────────
 router.get('/orders', async (req, res) => {
     try {
         const { status = '' } = req.query;
@@ -283,8 +271,6 @@ router.get('/orders/:id', async (req, res) => {
         res.status(500).json({ error: 'Lỗi server' });
     }
 });
-
-// ── Khách hàng ────────────────────────────────────────────────────────────
 router.get('/customers', async (req, res) => {
     try {
         const [withAccount] = await pool.execute(

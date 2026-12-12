@@ -347,7 +347,6 @@ const products = [
         tắc Lightforce lai quang học - cơ học đầu tiên, Lightspeed không dây, LIGHT SYNC RGB và cảm biến quang học Hero 25K, Logitech G502 X PLUS chắc chắn là một trong 
         những gaming gear đáng mua nhất cho game thủ thời gian sắp tới.`
     },
-    // monitor
     {
         id: 25,
         name: 'Màn hình E-DRA EGM25F260PVS 25" IPS 260Hz chuyên game',
@@ -467,7 +466,6 @@ const products = [
         desc: `Màn hình ASUS ROG Strix XG27ACMS là lựa chọn tuyệt vời cho các game thủ với kích thước 27 inch, độ phân giải QHD sắc nét và tần số quét cực nhanh 320Hz. 
         Với đó, bạn sẽ có thể đắm chìm vào thế giới gaming mà không lo mờ nhòe hay xé hình.`
     },
-    //Ram
     {
         id: 35,
         name: 'RAM Corsair Dominator Titanium Black 96GB (2x48GB) RGB 6600 DDR5 (CMP96GX5M2B6600C32)',
@@ -567,7 +565,6 @@ const products = [
             'Tản nhiệt': 'Có'
         }
     },
-    //vga
     {
         id: 43,
         name: 'Card màn hình ASUS ROG Astral GeForce RTX 5080 16GB GDDR7 Hatsune Miku Edition',
@@ -643,7 +640,6 @@ const products = [
         AMD Radeon RX 7000 Series. Cùng với đó là sự xuất hiện của 2 GPU cao cấp là RX 7900 XT và RX 7900 XTX, AMD Radeon RX 7000 Series mang đến sự cải tiến, nâng cấp và mạnh 
         mẽ trong việc xử lý hiệu năng. Nhận được sự kết hợp cùng GIGABYTE AORUS, tạo nên sự ra đời của GIGABYTE AORUS Radeon RX 7900 XTX ELITE 24G.`
     },
-    //tai nghe
     {
         id: 48,
         name: 'Tai nghe HP HYPERX Cloud Earbuds II Red',
@@ -678,7 +674,6 @@ const products = [
         kéo dài. Sản phẩm kết hợp kết nối LIGHTSPEED và Bluetooth, cho phép bạn dễ dàng dùng với PC, console hoặc điện thoại mà vẫn giữ được độ ổn định. Đây là lựa chọn phù 
         hợp cho game thủ muốn vừa thoải mái khi đeo, vừa nghe rõ các chi tiết âm thanh quan trọng trong game.`
     },
-    //micro
     {
         id: 51,
         name: 'Micro HyperX QuadCast 2 Black',
@@ -702,7 +697,6 @@ const products = [
         desc: `HyperX FlipCast là chiếc micro dynamic đa năng, vừa hỗ trợ kết nối USB, vừa có cổng XLR truyền thống, phù hợp với các streamer, podcaster và người làm nội 
         dung muốn có âm thanh chất lượng cao. Với khả năng kết nối linh hoạt, bạn có thể dễ dàng sử dụng micro cùng cả máy tính và dàn âm thanh chuyên nghiệp.`
     },
-    //tay cầm
     {
         id: 53,
         name: 'Tay cầm DareU H105 Wireless Trắng Tím',

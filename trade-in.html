@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
@@ -50,7 +50,7 @@
             margin-top: 14px;
         }
 
-        /* Tab danh mục */
+        
         .tradein-tabs {
             display: flex;
             gap: 10px;
@@ -72,7 +72,7 @@
         .tradein-tab:hover { border-color: #e44d26; color: #e44d26; }
         .tradein-tab.active { background: #e44d26; color: #fff; border-color: #e44d26; }
 
-        /* Bảng giá */
+        
         .tradein-section { display: none; }
         .tradein-section.active { display: block; }
 
@@ -141,7 +141,7 @@
             border-right: 3px solid #e44d26;
         }
 
-        /* Lưu ý */
+        
         .tradein-notes {
             background: #fff3e0;
             border-left: 4px solid #FF9800;
@@ -184,7 +184,7 @@
 </head>
 <body>
 <div class="main">
-    <!-- Header -->
+    
     <div class="header">
         <div class="grid wide">
             <div class="header__main">
@@ -239,7 +239,7 @@
         </div>
     </div>
 
-    <!-- Hero -->
+    
     <div class="tradein-hero">
         <div class="grid wide">
             <h1 class="tradein-hero__title"><i class="fa-solid fa-rotate"></i> THU CŨ ĐỔI MỚI</h1>
@@ -257,11 +257,11 @@
         </div>
     </div>
 
-    <!-- Nội dung chính -->
+    
     <div class="app__container" style="padding: 24px 0 40px">
         <div class="grid wide">
 
-            <!-- Lưu ý -->
+            
             <div class="tradein-notes">
                 <h4><i class="fa-solid fa-triangle-exclamation"></i> Lưu ý quan trọng</h4>
                 <ul>
@@ -272,7 +272,7 @@
                 </ul>
             </div>
 
-            <!-- Tabs -->
+            
             <div class="tradein-tabs">
                 <button class="tradein-tab active" data-section="vga">🖥️ Card màn hình (VGA)</button>
                 <button class="tradein-tab" data-section="cpu">⚙️ CPU / Bộ xử lý</button>
@@ -282,7 +282,7 @@
                 <button class="tradein-tab" data-section="peripheral">🖱️ Phụ kiện gaming</button>
             </div>
 
-            <!-- Section: VGA -->
+            
             <div class="tradein-section active" id="section-vga">
                 <h2 class="tradein-section__title"><i class="fa-solid fa-display"></i> Bảng giá thu cũ Card màn hình (VGA)</h2>
 
@@ -356,7 +356,7 @@
                 </div>
             </div>
 
-            <!-- Section: CPU -->
+            
             <div class="tradein-section" id="section-cpu">
                 <h2 class="tradein-section__title"><i class="fa-solid fa-microchip"></i> Bảng giá thu cũ CPU</h2>
 
@@ -395,7 +395,7 @@
                 </div>
             </div>
 
-            <!-- Section: RAM -->
+            
             <div class="tradein-section" id="section-ram">
                 <h2 class="tradein-section__title"><i class="fa-solid fa-memory"></i> Bảng giá thu cũ RAM</h2>
                 <div class="tradein-table-wrap">
@@ -426,7 +426,7 @@
                 </div>
             </div>
 
-            <!-- Section: SSD -->
+            
             <div class="tradein-section" id="section-ssd">
                 <h2 class="tradein-section__title"><i class="bi bi-device-ssd"></i> Bảng giá thu cũ SSD / HDD</h2>
                 <div class="tradein-table-wrap">
@@ -456,7 +456,7 @@
                 </div>
             </div>
 
-            <!-- Section: Laptop -->
+            
             <div class="tradein-section" id="section-laptop">
                 <h2 class="tradein-section__title"><i class="fa-solid fa-laptop"></i> Bảng giá thu cũ Laptop</h2>
                 <div class="tradein-table-wrap">
@@ -475,7 +475,7 @@
                 <p style="font-size:1.3rem;color:#888;padding:0 4px">* Giá laptop phụ thuộc rất nhiều vào tình trạng thực tế. Vui lòng mang máy đến để được định giá chính xác.</p>
             </div>
 
-            <!-- Section: Phụ kiện -->
+            
             <div class="tradein-section" id="section-peripheral">
                 <h2 class="tradein-section__title"><i class="fa-solid fa-computer-mouse"></i> Bảng giá thu cũ Phụ kiện Gaming</h2>
                 <div class="tradein-table-wrap">
@@ -516,7 +516,7 @@
                 </div>
             </div>
 
-            <!-- CTA -->
+            
             <div class="tradein-cta">
                 <h3><i class="fa-solid fa-rotate"></i> Muốn bán thiết bị cũ?</h3>
                 <p>Liên hệ ngay để được tư vấn và định giá miễn phí. Thanh toán nhanh, giá tốt nhất thị trường!</p>
@@ -527,7 +527,7 @@
         </div>
     </div>
 
-    <!-- Footer -->
+    
     <footer class="footer">
         <div class="grid wide">
             <div class="row sm-gutter">
@@ -553,7 +553,7 @@
         </div>
     </footer>
 
-    <!-- Modal Auth -->
+    
     <div class="modal" id="auth-modal">
         <div class="modal__overlay"></div>
         <div class="modal__body">
@@ -593,7 +593,7 @@
         </div>
     </div>
 
-    <!-- Modal Thông tin cá nhân -->
+    
     <div id="profile-modal" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.5); align-items:center; justify-content:center;">
         <div style="background:#fff; border-radius:12px; width:460px; max-width:95vw; padding:28px; max-height:90vh; overflow-y:auto; position:relative; top:50%; left:50%; transform:translate(-50%,-50%);">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
@@ -616,7 +616,6 @@
 </div>
 
 <script>
-    // Tab switching
     document.querySelectorAll('.tradein-tab').forEach(tab => {
         tab.addEventListener('click', () => {
             document.querySelectorAll('.tradein-tab').forEach(t => t.classList.remove('active'));

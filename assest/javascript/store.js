@@ -1,6 +1,4 @@
-/**
- * store.js — Trang danh mục, lấy sản phẩm từ API
- */
+
 (() => {
     const PRODUCTS_PER_PAGE = 8;
 
@@ -33,8 +31,6 @@
 
     let baseProducts = [];
     let state = { brands: [], priceRange: 'all', priceMin: null, priceMax: null, sort: 'default', page: 1 };
-
-    // Nếu có search từ URL, điền vào ô tìm kiếm store (nếu có)
     const storeSearchInput = document.querySelector('.store-search-input');
     if (selectedSearch && storeSearchInput) storeSearchInput.value = selectedSearch;
 
@@ -175,8 +171,6 @@
         renderGrid();
     });
     if (sortSelect) sortSelect.addEventListener('change', () => { state.sort = sortSelect.value; state.page = 1; renderGrid(); });
-
-    // ── Khởi tạo: lấy sản phẩm từ API ───────────────────────────────────────
     async function init() {
         try {
             const apiBase = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
@@ -187,8 +181,6 @@
                 : `${apiBase}/api/products`;
             const res  = await fetch(url);
             baseProducts = await res.json();
-
-            // Lọc theo search nếu có
             if (selectedSearch) {
                 const kw = selectedSearch.toLowerCase();
                 baseProducts = baseProducts.filter(p =>
@@ -196,13 +188,11 @@
                     (p.brand || '').toLowerCase().includes(kw)
                 );
             }
-            window.products = baseProducts; // cho category.js dùng count
+            window.products = baseProducts;
 
             renderBrandList();
             renderPriceRanges();
             renderGrid();
-
-            // Cập nhật count featured category (nếu có trên trang)
             document.querySelectorAll('.featured-category__item').forEach(item => {
                 const cat     = item.dataset.category;
                 const countEl = item.querySelector('.featured-category__count');

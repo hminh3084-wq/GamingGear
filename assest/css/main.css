@@ -1,7 +1,7 @@
 .main {
     background-color: var(--gray-color);
 }
-/* Header */
+
 .header {
     background-color: var(--primary-color);
     position: sticky;
@@ -17,7 +17,7 @@
     height: var(--header-height);
 }
 
-/* Logo */
+
 .header__logo {
     display: flex;
     align-items: center;
@@ -37,7 +37,7 @@
     letter-spacing: 1px;
 }
 
-/* Danh mục */
+
 .header__menu-btn {
     display: flex;
     align-items: center;
@@ -61,7 +61,7 @@
     color: var(--white-color);
 }
 
-/* Search */
+
 .header__search {
     flex: 1;
     display: flex;
@@ -107,7 +107,7 @@
     color: var(--white-color);
 }
 
-/* Utils */
+
 .header__utils {
     display: flex;
     gap: 4px;
@@ -152,7 +152,7 @@
     line-height: 1.6rem;
 }
 
-/* Cart */
+
 .header__cart {
     position: relative;
     display: flex;
@@ -344,7 +344,7 @@
     background: #ff1a30;
 }
 
-/* Login */
+
 .header__login {
     background-color: #BE1529;
     display: flex;
@@ -370,7 +370,7 @@
     font-size: 1.6rem;
 }
 
-/* Header nav */
+
 .header__nav {
     background-color: var(--white-color);
     border-bottom: 1px solid var(--border-color);
@@ -427,7 +427,7 @@
     color: var(--primary-color);
 }
 
-/* App container */
+
 .app__container {
     
 }
@@ -505,7 +505,7 @@
     border-radius: var(--radius-md);
 }
 
-/* Danh mục ẩn để clone (product.html, store.html — không có sidebar như index) */
+
 .category-source {
     position: absolute;
     left: -9999px;
@@ -589,7 +589,7 @@
     background-color: var(--primary-color);
 }
 
-/* Product */
+
 .product-section {
     margin: 24px 0;
 }
@@ -648,12 +648,12 @@
     cursor: not-allowed;
 }
 
-/* Giới hạn kích thước card trong slider — ngăn card dãn to khi track có ít sản phẩm */
+
 .product-slider__track .product-card {
     max-width: calc(25% - 9px);
 }
 
-/* Slider */
+
 .product-slider {
     overflow: hidden;
     margin: 0;
@@ -666,7 +666,7 @@
     margin-bottom: 0;
 }
 
-/* Card */
+
 .product-card {
     display: flex;
     flex-direction: column;
@@ -771,7 +771,7 @@
     color: var(--white-color);
 }
 
-/* Featured-category */
+
 .featured-category {
     background-color: var(--gray-color);
     padding: 0 0 24px;
@@ -858,7 +858,7 @@
     margin-bottom: 16px;
 }
 
-/* News */
+
 .news {
     background-color: var(--gray-color);
     padding: 0 0 24px;
@@ -918,7 +918,7 @@
     color: var(--text-color);
 }
 
-/* Footer */
+
 .footer {
     background-color: var(--white-color);
     border-top: 2px solid var(--primary-color);
@@ -1007,7 +1007,7 @@
     margin: 0;
 }
 
-/* Authen modal */
+
 .auth-form {
     width: 500px;
     border-radius: 5px;
@@ -1136,7 +1136,7 @@
     color: var(--primary-color);
 }
 
-/* auth-form show/hide controlled by JS */
+
 .auth-form__error {
     color: red;
     font-size: 1.2rem;

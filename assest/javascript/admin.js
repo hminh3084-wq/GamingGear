@@ -1,12 +1,8 @@
-/**
- * admin.js — Trang quản trị LuisGaf Store
- */
+
 (() => {
     const API = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
         ? 'http://localhost:3000/api'
         : 'https://dominhhuy-dh52300654.up.railway.app/api';
-
-    // ── Auth ────────────────────────────────────────────────────────────────
     const token = localStorage.getItem('admin_token');
     const user  = JSON.parse(localStorage.getItem('admin_user') || 'null');
 
@@ -39,8 +35,6 @@
         window.location.href = 'index.html';
     }
     document.getElementById('logout-btn').addEventListener('click', e => { e.preventDefault(); logout(); });
-
-    // ── Tab navigation ───────────────────────────────────────────────────────
     const TAB_TITLES = {
         stats: 'Thống kê doanh thu',
         products: 'Quản lý sản phẩm và tồn kho',
@@ -63,10 +57,6 @@
             if (tab === 'customers') loadCustomers();
         });
     });
-
-    // ═══════════════════════════════════════════════════════════════════
-    // TAB: THỐNG KÊ
-    // ═══════════════════════════════════════════════════════════════════
     let revenueChart = null;
     let topChart     = null;
 
@@ -78,8 +68,6 @@
         document.getElementById('stat-orders').textContent    = data.donHangMoi;
         document.getElementById('stat-low-stock').textContent = data.sapHetHang;
         document.getElementById('stat-customers').textContent = data.khachHang;
-
-        // Đảm bảo tab stats đang visible trước khi vẽ chart
         setTimeout(() => {
             loadRevenueChart('month');
             loadTopProducts();
@@ -90,8 +78,6 @@
         const res = await apiFetch(`/admin/revenue?type=${type}`);
         if (!res) return;
         const data = await res.json();
-
-        // Nếu không có dữ liệu → tạo nhãn mẫu để vẽ đường phẳng
         let labels, values;
         if (!data.length) {
             const now = new Date();
@@ -204,10 +190,6 @@
             loadRevenueChart(btn.dataset.type);
         });
     });
-
-    // ═══════════════════════════════════════════════════════════════════
-    // TAB: SẢN PHẨM
-    // ═══════════════════════════════════════════════════════════════════
     const PRODUCT_PER_PAGE = 8;
     let allProducts = [];
     let productPage = 1;
@@ -267,13 +249,9 @@
     }
 
     window.gotoProductPage = p => { productPage = p; renderProductTable(); };
-
-    // Filter events
     document.getElementById('product-search').addEventListener('input', loadProducts);
     document.getElementById('product-category-filter').addEventListener('change', loadProducts);
     document.getElementById('product-stock-filter').addEventListener('change', loadProducts);
-
-    // ── Modal thêm/sửa ──────────────────────────────────────────────────
     const overlay = document.getElementById('product-modal-overlay');
     function openModal() { overlay.classList.add('show'); }
     function closeModal() { overlay.classList.remove('show'); editingProductId = null; }
@@ -354,10 +332,6 @@
         if (data.success) loadProducts();
         else alert(data.error || 'Lỗi xóa sản phẩm');
     };
-
-    // ═══════════════════════════════════════════════════════════════════
-    // TAB: ĐƠN HÀNG
-    // ═══════════════════════════════════════════════════════════════════
     let allOrders       = [];
     let selectedOrderId = null;
     let currentOrderStatus = '';
@@ -421,10 +395,6 @@
         currentOrderStatus = btn.dataset.status;
         loadOrders();
     });
-
-    // ═══════════════════════════════════════════════════════════════════
-    // TAB: KHÁCH HÀNG
-    // ═══════════════════════════════════════════════════════════════════
     async function loadCustomers() {
         const res = await apiFetch('/admin/customers');
         if (!res) return;
@@ -445,7 +415,5 @@
             </tr>
         `).join('');
     }
-
-    // ── Khởi tạo ────────────────────────────────────────────────────────
     loadStats();
 })();

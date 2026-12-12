@@ -1,11 +1,6 @@
 const express = require('express');
 const router  = express.Router();
 const pool    = require('../db');
-
-// POST /api/orders       — tạo đơn hàng mới
-// GET  /api/orders/:code — tra cứu đơn hàng theo mã + SĐT
-
-// ── Tạo đơn hàng ─────────────────────────────────────────────────────────────
 router.post('/', async (req, res) => {
     const { name, phone, address, note, payment, items } = req.body;
 
@@ -16,17 +11,11 @@ router.post('/', async (req, res) => {
     const conn = await pool.getConnection();
     try {
         await conn.beginTransaction();
-
-        // Sinh mã đơn hàng: DH01, DH02...
         const [[{ total }]] = await conn.execute('SELECT COUNT(*) AS total FROM DonHang');
         const madon = 'DH' + String(total + 1).padStart(2, '0');
-
-        // Tính tổng tiền
         const tongtien = items.reduce((sum, item) => {
             return sum + parseInt(item.price.replace(/\D/g, ''), 10) * item.qty;
         }, 0);
-
-        // Insert DonHang
         const [result] = await conn.execute(`
             INSERT INTO DonHang
                 (madon, tennguoinhan, sodienthoai, diachi, ghichu,
@@ -39,8 +28,6 @@ router.post('/', async (req, res) => {
         ]);
 
         const donhang_id = result.insertId;
-
-        // Insert ChiTietDonHang
         for (const item of items) {
             const giamua = parseInt(item.price.replace(/\D/g, ''), 10);
             await conn.execute(`
@@ -60,8 +47,6 @@ router.post('/', async (req, res) => {
         conn.release();
     }
 });
-
-// ── Tra cứu đơn hàng ─────────────────────────────────────────────────────────
 router.get('/:code', async (req, res) => {
     const { code }  = req.params;
     const { phone } = req.query;

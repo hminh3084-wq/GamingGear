@@ -1,6 +1,4 @@
-/**
- * search.js — Xử lý thanh tìm kiếm header
- */
+
 (() => {
     const searchInput = document.querySelector('.header__search-input');
     const searchBtn   = document.querySelector('.header__search-btn');

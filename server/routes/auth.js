@@ -5,8 +5,6 @@ const jwt      = require('jsonwebtoken');
 const pool     = require('../db');
 
 const SECRET = process.env.JWT_SECRET || 'luisgaf_secret_key_2026';
-
-// POST /api/auth/register
 router.post('/register', async (req, res) => {
     const { email, password, name } = req.body;
     if (!email || !password || !name)
@@ -34,8 +32,6 @@ router.post('/register', async (req, res) => {
         res.status(500).json({ error: 'Lỗi server' });
     }
 });
-
-// POST /api/auth/login
 router.post('/login', async (req, res) => {
     const { email, password } = req.body;
     if (!email || !password)
@@ -69,8 +65,6 @@ router.post('/login', async (req, res) => {
         res.status(500).json({ error: 'Lỗi server' });
     }
 });
-
-// GET /api/auth/me — kiểm tra token còn hợp lệ không
 router.get('/me', async (req, res) => {
     const authHeader = req.headers['authorization'];
     const token = authHeader && authHeader.split(' ')[1];

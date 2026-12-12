@@ -1,4 +1,4 @@
-/* Container gutter for viewports narrower than 1200px */
+
 @media (max-width: 1239px) {
     .grid.wide {
         padding-left: 16px;
@@ -6,7 +6,7 @@
     }
 }
 
-/* Mobile & Tablet */
+
 @media (max-width: 1023px) {
     .category-overlay.active,
     .category-list,
@@ -110,7 +110,7 @@
     }
 }
 
-/* Tablet */
+
 
 @media (min-width: 740px) and (max-width: 1023px) {
     .product-card{
@@ -149,7 +149,7 @@
     .footer__map { height: 220px; }
 }
 
-/* Mobile */
+
 @media (max-width: 739px) {
     .grid.wide {
         padding-left: 12px;

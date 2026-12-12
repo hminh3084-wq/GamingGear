@@ -1,6 +1,4 @@
-/**
- * product-detail.js — Lấy chi tiết sản phẩm từ API
- */
+
 const apiBase = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
     ? 'http://localhost:3000'
     : 'https://dominhhuy-dh52300654.up.railway.app';
@@ -23,20 +21,14 @@ async function loadProduct() {
         const res = await fetch(`${apiBase}/api/products/${productId}`);
         if (!res.ok) { window.location.href = 'index.html'; return; }
         const product = await res.json();
-
-        // Thông tin chính
         document.querySelector('.product-detail__img').src                = product.img;
         document.querySelector('.product-detail__name').textContent       = product.name;
         document.querySelector('.product-detail__brand a').textContent    = product.brand;
         document.querySelector('.product-detail__price-current').textContent = product.price;
         document.querySelector('.product-detail__price-old').textContent  = product.oldPrice || '';
         document.title = product.name + ' - LuisGaf Store';
-
-        // Mô tả
         const descEl = document.querySelector('.product-desc__content');
         descEl.textContent = product.desc || 'Chưa có mô tả.';
-
-        // Bảo hành
         const warrantyEl = document.querySelector('.product-detail__warranty');
         if (warrantyEl) {
             if (product.warranty) {
@@ -46,8 +38,6 @@ async function loadProduct() {
                 warrantyEl.style.display = 'none';
             }
         }
-
-        // Tồn kho / hết hàng
         const stockEl  = document.querySelector('.product-detail__stock');
         const cartBtn  = document.querySelector('.product-detail__btn--cart');
         const buyBtn   = document.querySelector('.product-detail__btn--buy');
@@ -61,19 +51,13 @@ async function loadProduct() {
         } else {
             if (stockEl)  { stockEl.textContent = `Còn ${product.stock} sản phẩm`; stockEl.style.color = '#4CAF50'; }
         }
-
-        // Nút thêm vào giỏ
         document.querySelector('.product-detail__btn--cart').addEventListener('click', () => {
             addToCart(product, parseInt(qtyInput.value, 10) || 1);
         });
-
-        // Nút mua ngay
         document.querySelector('.product-detail__btn--buy').addEventListener('click', () => {
             addToCart(product, parseInt(qtyInput.value, 10) || 1);
             window.location.href = 'checkout.html';
         });
-
-        // Sản phẩm liên quan
         await loadRelated(product);
 
     } catch (err) {
@@ -120,8 +104,6 @@ async function loadRelated(product) {
                 if (p) addToCart(p, 1);
             });
         });
-
-        // Slider
         let sliderIndex = 0;
         function measure() {
             const firstCard = track.querySelector('.product-card');

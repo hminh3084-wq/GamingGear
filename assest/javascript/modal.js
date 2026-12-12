@@ -5,13 +5,9 @@ const API_AUTH = window.location.hostname === 'localhost' || window.location.hos
 const API_USER = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
     ? 'http://localhost:3000/api'
     : 'https://dominhhuy-dh52300654.up.railway.app/api';
-
-// ── Elements ─────────────────────────────────────────────────────────────────
 const loginBtn    = document.querySelector('.header__login');
 const authModal   = document.getElementById('auth-modal');
-const hasModal    = !!authModal; // chỉ index.html mới có modal đầy đủ
-
-// ── Helper: lấy user hiện tại ────────────────────────────────────────────────
+const hasModal    = !!authModal;
 function getUser()  { return JSON.parse(localStorage.getItem('admin_user') || localStorage.getItem('user_info') || 'null'); }
 function getToken() { return localStorage.getItem('admin_token') || localStorage.getItem('user_token') || null; }
 
@@ -28,12 +24,9 @@ function saveSession(token, user) {
 function clearSession() {
     ['admin_token','admin_user','user_token','user_info'].forEach(k => localStorage.removeItem(k));
 }
-
-// ── Cập nhật nút header ───────────────────────────────────────────────────────
 function updateLoginBtn() {
     const user    = getUser();
     const profile = JSON.parse(localStorage.getItem('user_profile') || '{}');
-    // Admin chỉ dùng tên từ token, không dùng user_profile
     const displayName = user?.role === 'admin'
         ? (user.name || user.email)
         : (profile.name || user?.name || user?.email || '');
@@ -42,8 +35,6 @@ function updateLoginBtn() {
         : `<i class="fa-regular fa-user"></i><span>Đăng nhập</span>`;
 }
 updateLoginBtn();
-
-// ── Mở/đóng auth modal ───────────────────────────────────────────────────────
 function openAuthModal(showRegister = false) {
     if (!hasModal) { window.location.href = 'index.html'; return; }
     const overlay      = authModal.querySelector('.modal__overlay');
@@ -83,13 +74,9 @@ if (hasModal) {
     document.querySelectorAll('.auth-form__control-back').forEach(btn => {
         btn.addEventListener('click', closeAuthModal);
     });
-
-    // Switch login ↔ register
     document.getElementById('switch-to-register')?.addEventListener('click', () => openAuthModal(true));
     document.getElementById('switch-to-login')?.addEventListener('click',    () => openAuthModal(false));
 }
-
-// ── Error helper ─────────────────────────────────────────────────────────────
 function showErr(input, msg) {
     let err = input.parentElement.querySelector('.auth-form__error');
     if (!err) {
@@ -106,8 +93,6 @@ function clearErr(input) {
     if (e) e.textContent = '';
     input.style.borderColor = '';
 }
-
-// ── Đăng nhập ────────────────────────────────────────────────────────────────
 if (hasModal) {
 document.getElementById('btn-login')?.addEventListener('click', async () => {
     const emailEl = document.getElementById('login-email');
@@ -135,8 +120,6 @@ document.getElementById('btn-login')?.addEventListener('click', async () => {
         showErr(passEl, 'Lỗi kết nối server');
     }
 });
-
-// ── Đăng ký ──────────────────────────────────────────────────────────────────
 document.getElementById('btn-register')?.addEventListener('click', async () => {
     const usernameEl = document.getElementById('reg-username');
     const passEl     = document.getElementById('reg-pass');
@@ -168,9 +151,7 @@ document.getElementById('btn-register')?.addEventListener('click', async () => {
         showErr(usernameEl, 'Lỗi kết nối server');
     }
 });
-} // end hasModal
-
-// ── User menu (đã đăng nhập) ──────────────────────────────────────────────────
+}
 function showUserMenu() {
     const existing = document.getElementById('user-dropdown');
     if (existing) { existing.remove(); return; }
@@ -217,8 +198,6 @@ function showUserMenu() {
         });
     }, 100);
 }
-
-// ── Modal thông tin cá nhân ───────────────────────────────────────────────────
 const profileModal = document.getElementById('profile-modal');
 
 function openProfileModal() {
@@ -248,8 +227,6 @@ document.getElementById('btn-profile-save')?.addEventListener('click', async () 
         email:   document.getElementById('profile-email').value.trim(),
     };
     localStorage.setItem('user_profile', JSON.stringify(info));
-
-    // Gọi API cập nhật DB nếu đang đăng nhập
     const token = getToken();
     if (token) {
         try {
@@ -260,8 +237,6 @@ document.getElementById('btn-profile-save')?.addEventListener('click', async () 
             });
         } catch {}
     }
-
-    // Cập nhật tên hiển thị
     if (info.name) {
         const user = getUser();
         if (user) {

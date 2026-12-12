@@ -1,13 +1,8 @@
-/**
- * chat.js — Widget AI tư vấn build PC / phụ kiện gaming
- * Dùng Gemini API qua backend /api/chat
- */
+
 (() => {
     const API = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
         ? 'http://localhost:3000/api/chat'
         : 'https://dominhhuy-dh52300654.up.railway.app/api/chat';
-
-    // ── Tạo HTML widget ──────────────────────────────────────────────────────
     const widget = document.createElement('div');
     widget.className = 'chat-widget';
     widget.innerHTML = `
@@ -41,8 +36,6 @@
         </button>
     `;
     document.body.appendChild(widget);
-
-    // ── Elements ─────────────────────────────────────────────────────────────
     const chatWindow   = document.getElementById('chat-window');
     const chatMessages = document.getElementById('chat-messages');
     const chatInput    = document.getElementById('chat-input');
@@ -54,8 +47,6 @@
     let history  = [];
     let isOpen   = false;
     let isTyping = false;
-
-    // ── Toggle chat ──────────────────────────────────────────────────────────
     function openChat() {
         isOpen = true;
         chatWindow.classList.add('open');
@@ -74,16 +65,12 @@
 
     chatToggle.addEventListener('click', openChat);
     chatClose.addEventListener('click', closeChat);
-
-    // ── Quick replies ────────────────────────────────────────────────────────
     chatQuick.addEventListener('click', e => {
         const btn = e.target.closest('.chat-quick__btn');
         if (!btn) return;
         sendMessage(btn.dataset.msg);
         chatQuick.style.display = 'none';
     });
-
-    // ── Send message ─────────────────────────────────────────────────────────
     chatSend.addEventListener('click', () => {
         const text = chatInput.value.trim();
         if (!text) return;
@@ -104,12 +91,8 @@
     async function sendMessage(text) {
         if (isTyping) return;
         chatQuick.style.display = 'none';
-
-        // Hiện tin nhắn người dùng
         addUserMessage(text);
         history.push({ role: 'user', text });
-
-        // Hiện typing indicator
         isTyping = true;
         chatSend.disabled = true;
         const typingEl = addTyping();
@@ -142,8 +125,6 @@
             chatInput.focus();
         }
     }
-
-    // ── Render helpers ───────────────────────────────────────────────────────
     function addBotMessage(text) {
         const div = document.createElement('div');
         div.className = 'chat-msg chat-msg--bot';
@@ -182,8 +163,6 @@
     function scrollBottom() {
         chatMessages.scrollTop = chatMessages.scrollHeight;
     }
-
-    // Format markdown đơn giản: **bold**, *italic*, xuống dòng
     function formatText(text) {
         return escapeHtml(text)
             .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
